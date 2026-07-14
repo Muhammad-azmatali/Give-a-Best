@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Give a Best</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* ===== COUNTDOWN BANNER ===== */
+        .mega-sale-banner {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            z-index: 150;
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 50%, #ff416c 100%);
+            background-size: 200% 100%;
+            animation: bannerGradient 3s ease infinite;
+            padding: 12px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 65, 108, 0.4);
+        }
+        @keyframes bannerGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .mega-sale-banner .sale-text {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .countdown-timer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .countdown-timer .time-block {
+            background: rgba(0,0,0,0.25);
+            border-radius: 8px;
+            padding: 4px 10px;
+            min-width: 52px;
+            text-align: center;
+        }
+        .countdown-timer .time-block .number {
+            font-size: 18px;
+            font-weight: 800;
+            display: block;
+            line-height: 1.2;
+        }
+        .countdown-timer .time-block .label {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.85;
+        }
+        .countdown-timer .separator {
+            font-size: 20px;
+            font-weight: 800;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ===== PRICING HERO ===== */
+        .pricing-hero {
+            text-align: center;
+            padding: 160px 24px 20px;
+        }
+        .pricing-hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+        .pricing-hero h1 span {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .pricing-hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 16px auto 0;
+        }
+
+        /* ===== BILLING TOGGLE ===== */
+        .toggle-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 40px auto 50px;
+        }
+        .toggle-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .toggle-label.active { color: var(--text-primary); }
+        .toggle-track {
+            width: 52px; height: 28px; border-radius: 14px;
+            background: var(--border); cursor: pointer; position: relative; transition: background 0.3s;
+        }
+        .toggle-track.annual { background: var(--primary); }
+        .toggle-thumb {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: white; position: absolute; top: 3px; left: 3px;
+            transition: transform 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .toggle-track.annual .toggle-thumb { transform: translateX(24px); }
+        .save-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; font-size: 11px; font-weight: 700;
+            padding: 3px 10px; border-radius: 20px; text-transform: uppercase;
+        }
+
+        /* ===== PRICING CARDS ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+        .price-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 36px 28px;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .price-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        .price-card.popular {
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px rgba(102,126,234,0.2);
+        }
+        .popular-tag {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; font-size: 12px; font-weight: 700;
+            padding: 4px 16px; border-radius: 20px; text-transform: uppercase;
+        }
+        .discount-badge {
+            position: absolute; top: 14px; right: 14px;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white; font-size: 11px; font-weight: 800;
+            padding: 4px 10px; border-radius: 8px;
+            animation: pulseBadge 2s ease-in-out infinite;
+        }
+        @keyframes pulseBadge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .free-badge {
+            position: absolute; top: 14px; right: 14px;
+            background: linear-gradient(135deg, #38a169, #2f855a);
+            color: white; font-size: 10px; font-weight: 800;
+            padding: 4px 10px; border-radius: 8px; text-transform: uppercase;
+        }
+        .price-card .plan-name {
+            font-size: 14px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; color: var(--primary); margin-bottom: 8px;
+        }
+        .price-card .original-price {
+            font-size: 18px; font-weight: 600;
+            color: #e53e3e;
+            text-decoration: line-through;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .price-card .price {
+            font-size: 48px; font-weight: 900; color: var(--text-primary);
+            line-height: 1.1;
+        }
+        .price-card .price .currency {
+            font-size: 24px; vertical-align: top; margin-right: 2px;
+        }
+        .price-card .price .period {
+            font-size: 14px; font-weight: 500; color: var(--text-secondary);
+        }
+        .price-card .save-amount {
+            font-size: 13px; font-weight: 700; color: #38a169;
+            margin: 6px 0 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .price-card .price-desc {
+            font-size: 13px; color: var(--text-secondary); margin: 4px 0 24px;
+        }
+        .price-card .cta-btn {
+            display: block; width: 100%; padding: 13px; border-radius: 10px;
+            font-size: 14px; font-weight: 700; text-align: center; text-decoration: none;
+            transition: all 0.3s; margin-bottom: 24px; cursor: pointer; border: none;
+        }
+        .price-card .cta-btn.btn-outline {
+            border: 2px solid var(--border); color: var(--text-primary); background: transparent;
+        }
+        .price-card .cta-btn.btn-outline:hover {
+            border-color: var(--primary); color: var(--primary);
+        }
+        .price-card .cta-btn.btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2); color: white;
+        }
+        .price-card .cta-btn.btn-primary:hover { opacity: 0.9; }
+        .price-card .cta-btn.btn-ghost {
+            background: var(--bg-secondary, #f7fafc); color: var(--text-primary); border: 2px solid var(--border);
+        }
+        .price-card .cta-btn.btn-ghost:hover { border-color: var(--primary); }
+        .price-card .cta-btn.btn-free {
+            background: linear-gradient(135deg, #38a169, #2f855a); color: white;
+        }
+        .price-card .cta-btn.btn-free:hover { opacity: 0.9; }
+        .feature-list { list-style: none; padding: 0; margin: 0; }
+        .feature-list li {
+            padding: 8px 0; font-size: 13px; color: var(--text-secondary);
+            display: flex; align-items: center; gap: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .feature-list li:last-child { border-bottom: none; }
+        .feature-list .check { color: #48bb78; font-size: 16px; font-weight: 700; }
+        .feature-list .cross { color: #cbd5e0; font-size: 16px; font-weight: 700; }
+
+        /* ===== COMPARISON TABLE ===== */
+        .comparison-section {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+        .comparison-section h2 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .comparison-section h2 span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .comparison-section > p {
+            text-align: center;
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+        .comparison-table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            min-width: 750px;
+        }
+        .comparison-table thead th {
+            padding: 18px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border);
+            text-align: center;
+        }
+        .comparison-table thead th:first-child {
+            text-align: left;
+            min-width: 200px;
+        }
+        .comparison-table thead th.highlight {
+            background: linear-gradient(135deg, rgba(102,126,234,0.08), rgba(118,75,162,0.08));
+            color: var(--primary);
+        }
+        .comparison-table tbody td {
+            padding: 14px 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .comparison-table tbody td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .comparison-table tbody td.highlight {
+            background: linear-gradient(135deg, rgba(102,126,234,0.04), rgba(118,75,162,0.04));
+        }
+        .comparison-table tbody tr:last-child td { border-bottom: none; }
+        .comparison-table .tbl-check { color: #48bb78; font-weight: 700; font-size: 16px; }
+        .comparison-table .tbl-cross { color: #cbd5e0; font-size: 16px; }
+        .comparison-table .cat-row td {
+            background: var(--bg);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            padding: 10px 16px;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+        .faq-section h2 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+        .faq-section h2 span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .faq-q {
+            padding: 20px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        .faq-q .arrow {
+            transition: transform 0.3s;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+        .faq-a {
+            padding: 0 24px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+        }
+        .faq-item.open .faq-a {
+            max-height: 250px;
+            padding: 0 24px 20px;
+        }
+
+        /* ===== GUARANTEE ===== */
+        .guarantee {
+            text-align: center;
+            padding: 40px 24px 80px;
+        }
+        .guarantee-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.08), rgba(118,75,162,0.08));
+            border: 2px solid rgba(102,126,234,0.15);
+            border-radius: 20px;
+            padding: 24px 36px;
+        }
+        .guarantee-badge .icon { font-size: 40px; }
+        .guarantee-badge .text { text-align: left; }
+        .guarantee-badge .text h4 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+        .guarantee-badge .text p { font-size: 14px; color: var(--text-secondary); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .pricing-hero h1 { font-size: 34px; }
+            .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+            .mega-sale-banner .sale-text { font-size: 12px; }
+            .countdown-timer .time-block { min-width: 44px; padding: 3px 6px; }
+            .countdown-timer .time-block .number { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="landing-nav">
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best">
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing" class="active">Pricing</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Get Started Free</a>
+        </div>
+    </nav>
+
+    <!-- MEGA SALE COUNTDOWN BANNER -->
+    <div class="mega-sale-banner">
+        <div class="sale-text">&#128293; MEGA SALE: Up to 100% OFF All Plans &mdash; Limited Time Only!</div>
+        <div class="countdown-timer" id="countdownTimer">
+            <div class="time-block"><span class="number" id="cd-days">00</span><span class="label">Days</span></div>
+            <span class="separator">:</span>
+            <div class="time-block"><span class="number" id="cd-hours">00</span><span class="label">Hours</span></div>
+            <span class="separator">:</span>
+            <div class="time-block"><span class="number" id="cd-mins">00</span><span class="label">Minutes</span></div>
+            <span class="separator">:</span>
+            <div class="time-block"><span class="number" id="cd-secs">00</span><span class="label">Seconds</span></div>
+        </div>
+    </div>
+
+    <!-- PRICING HERO -->
+    <section class="pricing-hero">
+        <h1>Simple, <span>Transparent</span> Pricing</h1>
+        <p>Start free and scale as you grow. No hidden fees, no surprises. And right now &mdash; everything is 100% OFF during our mega sale!</p>
+    </section>
+
+    <!-- BILLING TOGGLE -->
+    <div class="toggle-wrap">
+        <span class="toggle-label active" id="monthlyLabel">Monthly</span>
+        <div class="toggle-track" id="billingToggle" onclick="toggleBilling()">
+            <div class="toggle-thumb"></div>
+        </div>
+        <span class="toggle-label" id="annualLabel">Annual</span>
+        <span class="save-badge">Save 20%</span>
+    </div>
+
+    <!-- PRICING CARDS -->
+    <div class="pricing-grid">
+
+        <!-- Free -->
+        <div class="price-card">
+            <span class="free-badge">FREE FOREVER</span>
+            <div class="plan-name">Free</div>
+            <span class="original-price" style="visibility: hidden;">$0</span>
+            <div class="price"><span class="currency">$</span>0<span class="period">/mo</span></div>
+            <div class="save-amount" style="visibility: hidden;">You save $0/yr</div>
+            <div class="price-desc">Perfect for getting started</div>
+            <a href="/register" class="cta-btn btn-free">Get Started Free</a>
+            <ul class="feature-list">
+                <li><span class="check">&#10003;</span> 1 connected platform</li>
+                <li><span class="check">&#10003;</span> 25 AI responses / month</li>
+                <li><span class="check">&#10003;</span> Basic analytics</li>
+                <li><span class="check">&#10003;</span> Email support</li>
+                <li><span class="cross">&#10007;</span> Custom tone</li>
+                <li><span class="cross">&#10007;</span> Priority alerts</li>
+                <li><span class="cross">&#10007;</span> Team access</li>
+            </ul>
+        </div>
+
+        <!-- Starter -->
+        <div class="price-card">
+            <span class="discount-badge">100% OFF</span>
+            <div class="plan-name">Starter</div>
+            <span class="original-price" data-monthly-original="19" data-annual-original="15">$19</span>
+            <div class="price" data-monthly="0" data-annual="0"><span class="currency">$</span>0<span class="period">/mo</span></div>
+            <div class="save-amount" data-monthly-save="$228/yr" data-annual-save="$180/yr">&#10003; You save $228/yr</div>
+            <div class="price-desc">For small businesses</div>
+            <a href="/register" class="cta-btn btn-primary">Start Free Trial</a>
+            <ul class="feature-list">
+                <li><span class="check">&#10003;</span> 2 connected platforms</li>
+                <li><span class="check">&#10003;</span> 100 AI responses / month</li>
+                <li><span class="check">&#10003;</span> Full analytics</li>
+                <li><span class="check">&#10003;</span> Priority email support</li>
+                <li><span class="check">&#10003;</span> 3 AI tones</li>
+                <li><span class="cross">&#10007;</span> Priority alerts</li>
+                <li><span class="cross">&#10007;</span> Team access</li>
+            </ul>
+        </div>
+
+        <!-- Growth (Most Popular) -->
+        <div class="price-card popular">
+            <div class="popular-tag">Most Popular</div>
+            <span class="discount-badge">100% OFF</span>
+            <div class="plan-name">Growth</div>
+            <span class="original-price" data-monthly-original="49" data-annual-original="39">$49</span>
+            <div class="price" data-monthly="0" data-annual="0"><span class="currency">$</span>0<span class="period">/mo</span></div>
+            <div class="save-amount" data-monthly-save="$588/yr" data-annual-save="$468/yr">&#10003; You save $588/yr</div>
+            <div class="price-desc">For growing businesses</div>
+            <a href="/register" class="cta-btn btn-primary">Start Free Trial</a>
+            <ul class="feature-list">
+                <li><span class="check">&#10003;</span> 3 connected platforms</li>
+                <li><span class="check">&#10003;</span> 500 AI responses / month</li>
+                <li><span class="check">&#10003;</span> Advanced analytics + export</li>
+                <li><span class="check">&#10003;</span> Live chat support</li>
+                <li><span class="check">&#10003;</span> All 6 AI tones</li>
+                <li><span class="check">&#10003;</span> Priority alerts</li>
+                <li><span class="cross">&#10007;</span> Team access</li>
+            </ul>
+        </div>
+
+        <!-- Pro -->
+        <div class="price-card">
+            <span class="discount-badge">100% OFF</span>
+            <div class="plan-name">Pro</div>
+            <span class="original-price" data-monthly-original="99" data-annual-original="79">$99</span>
+            <div class="price" data-monthly="0" data-annual="0"><span class="currency">$</span>0<span class="period">/mo</span></div>
+            <div class="save-amount" data-monthly-save="$1,188/yr" data-annual-save="$948/yr">&#10003; You save $1,188/yr</div>
+            <div class="price-desc">For agencies & enterprises</div>
+            <a href="/register" class="cta-btn btn-ghost">Contact Sales</a>
+            <ul class="feature-list">
+                <li><span class="check">&#10003;</span> Unlimited platforms</li>
+                <li><span class="check">&#10003;</span> Unlimited AI responses</li>
+                <li><span class="check">&#10003;</span> Custom reports + API</li>
+                <li><span class="check">&#10003;</span> Dedicated account manager</li>
+                <li><span class="check">&#10003;</span> Custom AI tone + prompts</li>
+                <li><span class="check">&#10003;</span> Real-time priority alerts</li>
+                <li><span class="check">&#10003;</span> Unlimited team access</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <section class="comparison-section">
+        <h2>Compare <span>Every Feature</span></h2>
+        <p>A detailed look at what's included in each plan</p>
+        <div class="comparison-table-wrap">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Features</th>
+                        <th>Free</th>
+                        <th>Starter</th>
+                        <th class="highlight">Growth</th>
+                        <th>Pro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="cat-row"><td colspan="5">Platforms & Integrations</td></tr>
+                    <tr>
+                        <td>Connected Platforms</td>
+                        <td>1</td>
+                        <td>2</td>
+                        <td class="highlight">3</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>Google Business</td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Facebook Pages</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Yelp Business</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Custom API Integrations</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+
+                    <tr class="cat-row"><td colspan="5">AI & Automation</td></tr>
+                    <tr>
+                        <td>AI Response Generation</td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Monthly AI Responses</td>
+                        <td>25</td>
+                        <td>100</td>
+                        <td class="highlight">500</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>AI Tone Matching</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td>3 tones</td>
+                        <td class="highlight">All 6 tones</td>
+                        <td>Custom</td>
+                    </tr>
+                    <tr>
+                        <td>Custom AI Prompts</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+
+                    <tr class="cat-row"><td colspan="5">Analytics & Reporting</td></tr>
+                    <tr>
+                        <td>Basic Analytics</td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Advanced Analytics</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Data Export (CSV)</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Custom Reports</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+
+                    <tr class="cat-row"><td colspan="5">Support & Alerts</td></tr>
+                    <tr>
+                        <td>Email Support</td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Priority Email Support</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Live Chat Support</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Dedicated Account Manager</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Priority Alerts</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-check">&#10003;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+
+                    <tr class="cat-row"><td colspan="5">Team & Access</td></tr>
+                    <tr>
+                        <td>Team Members</td>
+                        <td>1</td>
+                        <td>1</td>
+                        <td class="highlight">3</td>
+                        <td>Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>Role-Based Access</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                    <tr>
+                        <td>Audit Log</td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-cross">&#10007;</span></td>
+                        <td class="highlight"><span class="tbl-cross">&#10007;</span></td>
+                        <td><span class="tbl-check">&#10003;</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- GUARANTEE -->
+    <section class="guarantee">
+        <div class="guarantee-badge">
+            <div class="icon">&#128737;&#65039;</div>
+            <div class="text">
+                <h4>30-Day Money-Back Guarantee</h4>
+                <p>Not satisfied? Get a full refund within 30 days. No questions asked.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <h2>Frequently <span>Asked</span> Questions</h2>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">Can I change plans later? <span class="arrow">&#9660;</span></div>
+            <div class="faq-a">Absolutely! You can upgrade, downgrade, or cancel your plan at any time. Changes take effect immediately and we'll prorate any differences.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">What happens after the mega sale ends? <span class="arrow">&#9660;</span></div>
+            <div class="faq-a">Once the promotion ends, pricing returns to normal. However, any plans purchased during the sale are locked in at the discounted rate for as long as you maintain your subscription.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">How does AI response generation work? <span class="arrow">&#9660;</span></div>
+            <div class="faq-a">Our AI analyzes each review's sentiment, tone, and content, then crafts a personalized response that matches your brand voice. You can review and edit before posting.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">Do you support all review platforms? <span class="arrow">&#9660;</span></div>
+            <div class="faq-a">We currently support Google Business Profile, Facebook, and Yelp. More platforms are coming soon. Pro users can request custom integrations.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">Is my data secure? <span class="arrow">&#9660;</span></div>
+            <div class="faq-a">Yes! We use industry-standard encryption, SOC 2 compliant infrastructure, and never sell your data. Your business information is always safe with us.</div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Give a Best</h3>
+                <p>AI-powered review management that helps businesses turn customer feedback into growth opportunities.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/features">Features</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/register">Get Started</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/about">About Us</a>
+                <a href="/contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Give a Best. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== COUNTDOWN TIMER =====
+        (function() {
+            var KEY = 'megaSaleEndDate';
+            var DURATION = 14 * 24 * 60 * 60 * 1000;
+            var endDate = localStorage.getItem(KEY);
+            if (!endDate || new Date(parseInt(endDate)).getTime() < Date.now()) {
+                endDate = Date.now() + DURATION;
+                localStorage.setItem(KEY, endDate);
+            } else {
+                endDate = parseInt(endDate);
+            }
+            function pad(n) { return n < 10 ? '0' + n : '' + n; }
+            function update() {
+                var diff = endDate - Date.now();
+                if (diff <= 0) {
+                    document.getElementById('cd-days').textContent = '00';
+                    document.getElementById('cd-hours').textContent = '00';
+                    document.getElementById('cd-mins').textContent = '00';
+                    document.getElementById('cd-secs').textContent = '00';
+                    return;
+                }
+                var d = Math.floor(diff / 86400000);
+                var h = Math.floor((diff % 86400000) / 3600000);
+                var m = Math.floor((diff % 3600000) / 60000);
+                var s = Math.floor((diff % 60000) / 1000);
+                document.getElementById('cd-days').textContent = pad(d);
+                document.getElementById('cd-hours').textContent = pad(h);
+                document.getElementById('cd-mins').textContent = pad(m);
+                document.getElementById('cd-secs').textContent = pad(s);
+            }
+            update();
+            setInterval(update, 1000);
+        })();
+
+        // ===== BILLING TOGGLE =====
+        var isAnnual = false;
+        function toggleBilling() {
+            isAnnual = !isAnnual;
+            document.getElementById('billingToggle').classList.toggle('annual', isAnnual);
+            document.getElementById('monthlyLabel').classList.toggle('active', !isAnnual);
+            document.getElementById('annualLabel').classList.toggle('active', isAnnual);
+            document.querySelectorAll('.price-card .price[data-monthly]').forEach(function(el) {
+                var v = isAnnual ? el.dataset.annual : el.dataset.monthly;
+                el.innerHTML = '<span class="currency">$</span>' + v + '<span class="period">/mo</span>';
+            });
+            document.querySelectorAll('.price-card .original-price[data-monthly-original]').forEach(function(el) {
+                var v = isAnnual ? el.dataset.annualOriginal : el.dataset.monthlyOriginal;
+                el.textContent = '$' + v;
+            });
+            document.querySelectorAll('.price-card .save-amount[data-monthly-save]').forEach(function(el) {
+                var v = isAnnual ? el.dataset.annualSave : el.dataset.monthlySave;
+                el.innerHTML = '&#10003; You save ' + v;
+            });
+        }
+
+        // ===== FAQ TOGGLE =====
+        function toggleFaq(el) { el.classList.toggle('open'); }
+    </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give a Best - Select Facebook Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .picker-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: var(--gradient);
+        }
+        .picker-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            animation: slideUp 0.5s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .picker-card h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .picker-card h1 span {
+            background: linear-gradient(135deg, #1877f2 0%, #42a5f5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .picker-card .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+        .page-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+        .page-option:hover {
+            border-color: #1877f2;
+            background: rgba(24,119,242,0.05);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+        .page-option .page-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .page-option .page-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1877f2 0%, #42a5f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            flex-shrink: 0;
+            font-weight: 800;
+        }
+        .page-option .page-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .page-option .page-id {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .page-option .select-btn {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #1877f2 0%, #42a5f5 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .page-option .select-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(24,119,242,0.4);
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .back-link a {
+            font-weight: 600;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="picker-container">
+        <div class="picker-card">
+            <h1>Select <span>Facebook Page</span></h1>
+            <p class="subtitle">We found multiple pages. Choose the one you want to manage reviews for.</p>
+
+            {% for page in pages %}
+            <form action="/connect/facebook/save_page" method="POST">
+                <input type="hidden" name="page_id" value="{{ page.id }}">
+                <input type="hidden" name="page_name" value="{{ page.name }}">
+                <div class="page-option">
+                    <div class="page-info">
+                        <div class="page-icon">f</div>
+                        <div>
+                            <div class="page-name">{{ page.name }}</div>
+                            <div class="page-id">Page ID: {{ page.id }}</div>
+                        </div>
+                    </div>
+                    <button type="submit" class="select-btn">Select</button>
+                </div>
+            </form>
+            {% endfor %}
+
+            <div class="back-link">
+                <a href="/settings">Cancel and go back to Settings</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

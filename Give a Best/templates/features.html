@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - Give a Best</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:300;">
+    <span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+    <span style="color:white;font-size:14px;font-weight:600;">🔥 MEGA SALE: Up to 100% OFF All Plans!</span>
+    <div style="display:flex;gap:4px;align-items:center;">
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Days</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Hrs</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Min</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Sec</div></div>
+    </div>
+    <a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">View Plans →</a>
+    </div>
+    <nav class="landing-nav">
+        <a href="/" class="logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best"></a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Get Started Free</a>
+        </div>
+    </nav>
+
+    <section class="features-hero">
+        <h1>Powerful Features, <span>Simple Experience</span></h1>
+        <p>Everything you need to manage your online reputation, powered by cutting-edge AI</p>
+    </section>
+
+    <section class="section" style="max-width:1000px;">
+        <!-- Feature 1 -->
+        <div class="feature-detail">
+            <div class="feature-detail-text">
+                <h3>AI Response Engine</h3>
+                <p>Our advanced AI, powered by state-of-the-art language models, analyzes each review's sentiment, tone, and content to craft the perfect response. Every response is unique, empathetic, and aligned with your brand voice.</p>
+                <p>The AI considers the star rating, specific complaints or praise, and platform context to generate responses that genuinely address the customer's experience.</p>
+            </div>
+            <div class="feature-detail-visual">
+                <div class="visual-icon">🤖</div>
+                <p style="font-size:14px; color:var(--text-secondary);">AI analyzes sentiment and generates personalized responses in seconds</p>
+            </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-detail reverse">
+            <div class="feature-detail-text">
+                <h3>Multi-Platform Integration</h3>
+                <p>Connect your Google Business Profile, Facebook Page, and Yelp Business accounts through secure OAuth connections. All your reviews flow into one unified dashboard.</p>
+                <p>No need to switch between platforms. Monitor, analyze, and respond to reviews from Google, Facebook, and Yelp all in one place.</p>
+            </div>
+            <div class="feature-detail-visual">
+                <div class="visual-icon">🔗</div>
+                <p style="font-size:14px; color:var(--text-secondary);">Google, Facebook, Yelp - all connected in one dashboard</p>
+            </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-detail">
+            <div class="feature-detail-text">
+                <h3>Smart Alert System</h3>
+                <p>Get instant email notifications when new reviews are posted. Negative reviews (1-3 stars) trigger priority alerts so you can address issues before they escalate.</p>
+                <p>A background worker continuously monitors your connected accounts every hour, ensuring you never miss a review.</p>
+            </div>
+            <div class="feature-detail-visual">
+                <div class="visual-icon">🔔</div>
+                <p style="font-size:14px; color:var(--text-secondary);">Instant alerts for new reviews, priority for negative ones</p>
+            </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-detail reverse">
+            <div class="feature-detail-text">
+                <h3>One-Click Response Publishing</h3>
+                <p>Review the AI-generated response, make any tweaks you want, and copy it with one click. Paste directly into your review platform and you're done.</p>
+                <p>Not happy with the first draft? Hit regenerate and the AI creates a completely different response. You're always in control.</p>
+            </div>
+            <div class="feature-detail-visual">
+                <div class="visual-icon">📋</div>
+                <p style="font-size:14px; color:var(--text-secondary);">Generate, review, copy, publish - all in seconds</p>
+            </div>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-detail">
+            <div class="feature-detail-text">
+                <h3>Secure Bot Verification</h3>
+                <p>Your account is protected with dual bot verification: math questions and slider CAPTCHA. We take security seriously to keep your business data safe.</p>
+                <p>All connections use encrypted tokens and secure OAuth 2.0 flows. Your credentials are never stored in plain text.</p>
+            </div>
+            <div class="feature-detail-visual">
+                <div class="visual-icon">🔒</div>
+                <p style="font-size:14px; color:var(--text-secondary);">Math verification + slider CAPTCHA + encrypted tokens</p>
+            </div>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-detail reverse">
+            <div class="feature-detail-text">
+                <h3>Email Verification & Security</h3>
+                <p>Every account is verified through email confirmation. Password hashing, session management, and secure cookies protect your account at every step.</p>
+                <p>We follow industry best practices for authentication and never compromise on security.</p>
+            </div>
+            <div class="feature-detail-visual">
+                <div class="visual-icon">✉️</div>
+                <p style="font-size:14px; color:var(--text-secondary);">Email verification, password hashing, secure sessions</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Experience All Features for Free</h2>
+        <p>No credit card required. No hidden fees. Everything included from day one.</p>
+        <a href="/register" class="btn btn-primary btn-landing" style="width:auto;">Start Now - It's Free</a>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Give a Best</h3>
+                <p>AI-powered review management that helps businesses turn customer feedback into growth opportunities.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/features">Features</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/register">Get Started</a>
+                <a href="/login">Sign In</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/about">About Us</a>
+                <a href="/contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Give a Best. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+    (function(){var key='gab_sale_end';var end=localStorage.getItem(key);if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}function tick(){var diff=new Date(end)-new Date();if(diff<=0)return;var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');if(de)de.textContent=String(d).padStart(2,'0');if(he)he.textContent=String(h).padStart(2,'0');if(me)me.textContent=String(m).padStart(2,'0');if(se)se.textContent=String(s).padStart(2,'0');}tick();setInterval(tick,1000);})();
+    </script>
+</body>
+</html>

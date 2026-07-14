@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give a Best - Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .welcome-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: var(--radius);
+            padding: 24px 32px;
+            margin-bottom: 24px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+            animation: welcomeShimmer 6s ease-in-out infinite;
+        }
+        @keyframes welcomeShimmer {
+            0%, 100% { transform: translateX(-30%) translateY(-30%); }
+            50% { transform: translateX(30%) translateY(30%); }
+        }
+        .welcome-banner h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            position: relative;
+            z-index: 1;
+        }
+        .welcome-banner p {
+            font-size: 14px;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Discount Banner -->
+    <div class="discount-banner" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;z-index:201;">
+        <span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+        <span style="color:white;font-size:14px;font-weight:600;">
+            <span style="margin-right:4px;">🔥</span> MEGA SALE: Up to 100% OFF All Plans — Limited Time Only!
+        </span>
+        <div style="display:flex;gap:6px;align-items:center;">
+            <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;">
+                <div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div>
+                <div style="font-size:8px;text-transform:uppercase;opacity:0.8;">Days</div>
+            </div>
+            <div style="color:white;font-weight:700;">:</div>
+            <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;">
+                <div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div>
+                <div style="font-size:8px;text-transform:uppercase;opacity:0.8;">Hrs</div>
+            </div>
+            <div style="color:white;font-weight:700;">:</div>
+            <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;">
+                <div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div>
+                <div style="font-size:8px;text-transform:uppercase;opacity:0.8;">Min</div>
+            </div>
+            <div style="color:white;font-weight:700;">:</div>
+            <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;">
+                <div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div>
+                <div style="font-size:8px;text-transform:uppercase;opacity:0.8;">Sec</div>
+            </div>
+        </div>
+        <a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">View Plans →</a>
+    </div>
+    <div class="app-layout">
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best">
+                <p>Review Management</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="/dashboard" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="/manage" class="nav-item"><span>🏢</span> Manage</a>
+                <a href="/integrations" class="nav-item"><span>🔗</span> Integrations</a>
+                <a href="/analytics" class="nav-item"><span>📈</span> Analytics</a>
+                <a href="/settings" class="nav-item active"><span>⚙️</span> Settings</a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">{{ user.email[0].upper() }}</div>
+                    <div class="user-details">
+                        <div class="name">{{ user.email }}</div>
+                        <div class="tier">{{ user.subscription_tier }} Plan</div>
+                    </div>
+                </div>
+                <a href="/logout" class="nav-item" style="margin-top:12px; color:#e53e3e;">
+                    <span>🚪</span> Sign Out
+                </a>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <div class="page-header">
+                <h1>Integrations & Settings</h1>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="welcome-banner">
+                <h2>Welcome back, {{ user.email.split('@')[0] }}!</h2>
+                <p>Manage your integrations and settings below.</p>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3>🔗 Connected Accounts</h3>
+                    <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">
+                        You have <strong>{{ channels|length }}</strong> of <strong>Unlimited</strong> connections used.
+                    </p>
+
+                    {% for channel in channels %}
+                    <div class="connection-slot connected">
+                        <div class="slot-info">
+                            <span class="platform-badge {{ channel.platform_name|lower }}">{{ channel.platform_name }}</span>
+                            <div>
+                                <div style="font-weight:600; font-size:14px;">{{ channel.business_name or channel.platform_name ~ ' Account' }}</div>
+                                <div class="slot-status active">Connected</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger btn-sm" onclick="disconnectChannel({{ channel.channel_id }})">Disconnect</button>
+                    </div>
+                    {% endfor %}
+
+                    <div class="connection-slot empty">
+                        <div class="slot-info">
+                            <span style="font-size:24px; opacity:0.3;">➕</span>
+                            <div class="slot-status empty">Connect New Account</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <p style="font-size:13px; font-weight:600; margin-bottom:10px;">Connect New Platform:</p>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <a href="/connect/google" class="btn btn-sm btn-primary" style="text-decoration:none;">G Google Business</a>
+                            <a href="/connect/facebook" class="btn btn-sm btn-primary" style="text-decoration:none; background:linear-gradient(135deg,#1877f2,#42a5f5);">f Facebook</a>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border);">
+                        <p style="font-size:13px; font-weight:600; margin-bottom:10px;">Connect Yelp Business:</p>
+                        <form action="/connect/yelp" method="POST" style="display:flex; gap:8px;">
+                            <input type="url" name="yelp_url" placeholder="https://www.yelp.com/biz/your-business-name" required style="flex:1; padding:8px 14px; border:2px solid var(--border); border-radius:8px; font-size:13px; font-family:inherit; outline:none; transition:all 0.2s;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                            <button type="submit" class="btn btn-sm btn-primary" style="width:auto; background:linear-gradient(135deg,#d32323,#e84343);">Y Connect Yelp</button>
+                        </form>
+                        <p style="font-size:12px; color:var(--text-secondary); margin-top:8px;">💡 Get a free Yelp Fusion API key at <a href="https://www.yelp.com/developers/v3/manage_app" target="_blank" style="color:#d32323;">developers.yelp.com</a> and add it to your <code>.env</code> file.</p>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>💎 Subscription Plan</h3>
+                    <p style="font-size:14px; color:var(--success); font-weight:600; margin-bottom:16px; background:#f0fff4; padding:12px; border-radius:8px;">
+                        All plans are currently FREE! Enjoy unlimited access to every feature.
+                    </p>
+                    <div class="tier-cards">
+                        <div class="tier-card">
+                            <div class="tier-name">Free</div>
+                            <div class="tier-price">$0<span>/mo</span></div>
+                            <ul class="tier-features">
+                                <li>Unlimited accounts</li>
+                                <li>Unlimited AI responses</li>
+                                <li>Basic analytics</li>
+                            </ul>
+                        </div>
+
+                        <div class="tier-card current recommended">
+                            <div class="tier-name">Pro</div>
+                            <div class="tier-price">$0<span>/mo</span></div>
+                            <ul class="tier-features">
+                                <li>Unlimited accounts</li>
+                                <li>Unlimited AI responses</li>
+                                <li>Custom AI tone</li>
+                                <li>Priority support</li>
+                                <li>API access</li>
+                            </ul>
+                            <button class="btn btn-sm btn-primary" style="margin-top:12px; width:100%;" disabled>Current Plan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>🤖 AI Response Settings</h3>
+                    <div class="form-group">
+                        <label>Response Tone</label>
+                        <select id="aiTone" onchange="updateAISettings()" style="width:100%; padding:10px 14px; border:2px solid var(--border); border-radius:10px; font-size:14px; font-family:inherit; outline:none;">
+                            <option value="Professional" {{ 'selected' if user.ai_tone == 'Professional' }}>Professional</option>
+                            <option value="Friendly" {{ 'selected' if user.ai_tone == 'Friendly' }}>Friendly</option>
+                            <option value="Apologetic" {{ 'selected' if user.ai_tone == 'Apologetic' }}>Apologetic</option>
+                            <option value="Empathetic" {{ 'selected' if user.ai_tone == 'Empathetic' }}>Empathetic</option>
+                            <option value="Concise" {{ 'selected' if user.ai_tone == 'Concise' }}>Concise</option>
+                            <option value="Custom" {{ 'selected' if user.ai_tone == 'Custom' }}>Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="customPromptGroup" style="display:{{ 'block' if user.ai_tone == 'Custom' else 'none' }};">
+                        <label>Custom AI Instructions</label>
+                        <textarea id="customPrompt" rows="4" placeholder="e.g., Always mention our 30-day money-back guarantee. Never use the word 'unfortunately'..." style="width:100%; padding:10px 14px; border:2px solid var(--border); border-radius:10px; font-size:14px; font-family:inherit; outline:none; resize:vertical;">{{ user.custom_ai_prompt or '' }}</textarea>
+                        <button class="btn btn-sm btn-primary" style="margin-top:8px;" onclick="saveCustomPrompt()">Save Custom Prompt</button>
+                    </div>
+                    <div class="form-group" style="margin-top:16px;">
+                        <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                            <input type="checkbox" id="emailNotifications" {{ 'checked' if user.email_notifications else '' }} onchange="updateAISettings()" style="width:18px; height:18px; cursor:pointer;">
+                            <span>Email notifications for new reviews</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>🔒 Security</h3>
+                    <form id="passwordForm" onsubmit="return changePassword(event)">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" id="currentPassword" required placeholder="Enter current password">
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="newPassword" required placeholder="Min 8 characters" minlength="8">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" required placeholder="Re-enter new password" minlength="8">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script>
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.getElementById('toastContainer').appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        async function connectPlatform(platform) {
+            try {
+                const res = await fetch('/api/connect-platform', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ platform: platform })
+                });
+                const data = await res.json();
+                if (data.success && data.oauth_url) {
+                    window.location.href = data.oauth_url;
+                } else {
+                    showToast(data.message || 'Failed to connect', 'error');
+                }
+            } catch (err) {
+                showToast('Network error. Please try again.', 'error');
+            }
+        }
+
+        async function disconnectChannel(channelId) {
+            if (!confirm('Are you sure you want to disconnect this channel?')) return;
+            try {
+                const res = await fetch(`/api/disconnect/${channelId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('Channel disconnected', 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    showToast(data.message || 'Failed to disconnect', 'error');
+                }
+            } catch (err) {
+                showToast('Network error', 'error');
+            }
+        }
+
+        async function changePassword(e) {
+            e.preventDefault();
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmNewPassword').value;
+            if (newPass !== confirmPass) {
+                showToast('Passwords do not match', 'error');
+                return false;
+            }
+            try {
+                const res = await fetch('/api/change-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        current_password: document.getElementById('currentPassword').value,
+                        new_password: newPass
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('Password updated!', 'success');
+                    document.getElementById('passwordForm').reset();
+                } else {
+                    showToast(data.message || 'Failed to update password', 'error');
+                }
+            } catch (err) {
+                showToast('Network error', 'error');
+            }
+            return false;
+        }
+
+        async function updateAISettings() {
+            const tone = document.getElementById('aiTone').value;
+            const emailNotif = document.getElementById('emailNotifications').checked;
+            document.getElementById('customPromptGroup').style.display = tone === 'Custom' ? 'block' : 'none';
+            try {
+                await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ai_tone: tone, email_notifications: emailNotif })
+                });
+                showToast('Settings updated!', 'success');
+            } catch (err) { showToast('Failed to update', 'error'); }
+        }
+
+        async function saveCustomPrompt() {
+            const prompt = document.getElementById('customPrompt').value;
+            try {
+                await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ custom_ai_prompt: prompt })
+                });
+                showToast('Custom prompt saved!', 'success');
+            } catch (err) { showToast('Failed to save', 'error'); }
+        }
+    </script>
+    <script>
+    (function(){
+        var key='gab_sale_end';
+        var end=localStorage.getItem(key);
+        if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}
+        function tick(){
+            var diff=new Date(end)-new Date();
+            if(diff<=0)return;
+            var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+            var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');
+            if(de)de.textContent=String(d).padStart(2,'0');
+            if(he)he.textContent=String(h).padStart(2,'0');
+            if(me)me.textContent=String(m).padStart(2,'0');
+            if(se)se.textContent=String(s).padStart(2,'0');
+        }
+        tick();setInterval(tick,1000);
+    })();
+    </script>
+</body>
+</html>

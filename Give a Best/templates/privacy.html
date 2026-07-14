@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Give a Best</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .privacy-hero {
+            padding: 160px 40px 100px;
+            text-align: center;
+            background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .privacy-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(102,126,234,0.25) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 50%, rgba(118,75,162,0.2) 0%, transparent 60%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(-5%,3%) scale(1.05); }
+        }
+        .privacy-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .privacy-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 20px; border-radius: 50px; font-size: 13px; font-weight: 600;
+            color: rgba(255,255,255,0.85); margin-bottom: 32px;
+            backdrop-filter: blur(10px); letter-spacing: 1px; text-transform: uppercase;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .privacy-hero h1 {
+            font-size: 60px; font-weight: 900; line-height: 1.1;
+            margin-bottom: 24px; color: #fff;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .privacy-hero h1 span {
+            background: linear-gradient(135deg, #667eea 0%, #a78bfa 40%, #f472b6 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .privacy-hero p {
+            font-size: 20px; color: rgba(255,255,255,0.7); max-width: 620px;
+            margin: 0 auto; line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        .privacy-hero-orbs { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; }
+        .privacy-hero-orbs .orb {
+            position: absolute; border-radius: 50%; filter: blur(80px);
+            animation: orbFloat 10s ease-in-out infinite alternate;
+        }
+        .privacy-hero-orbs .orb:nth-child(1) { width: 400px; height: 400px; background: rgba(102,126,234,0.3); top: -100px; right: -100px; }
+        .privacy-hero-orbs .orb:nth-child(2) { width: 300px; height: 300px; background: rgba(118,75,162,0.25); bottom: -80px; left: -80px; animation-delay: -3s; }
+        .privacy-hero-orbs .orb:nth-child(3) { width: 200px; height: 200px; background: rgba(244,114,182,0.2); top: 50%; left: 50%; animation-delay: -6s; }
+        @keyframes orbFloat {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(30px,-30px) scale(1.1); }
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .privacy-content {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .privacy-content .legal-section {
+            margin-bottom: 48px;
+        }
+        .privacy-content .legal-section h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f5;
+        }
+        .privacy-content .legal-section h2 span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .privacy-content .legal-section p {
+            font-size: 16px;
+            color: #718096;
+            line-height: 1.9;
+            margin-bottom: 14px;
+        }
+
+        .privacy-footer {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+        .privacy-footer h2 { font-size: 36px; font-weight: 900; color: #fff; margin-bottom: 16px; }
+        .privacy-footer p { font-size: 16px; color: rgba(255,255,255,0.85); margin-bottom: 32px; }
+        .privacy-footer .btn-cta-white {
+            display: inline-flex; align-items: center; padding: 14px 36px;
+            background: #fff; color: #667eea; font-size: 15px; font-weight: 700;
+            border: none; border-radius: 12px; text-decoration: none; transition: all 0.3s;
+        }
+        .privacy-footer .btn-cta-white:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+
+        @media (max-width: 768px) {
+            .privacy-hero h1 { font-size: 36px; }
+            .privacy-content { padding: 60px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:300;">
+<span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+<span style="color:white;font-size:14px;font-weight:600;">🔥 MEGA SALE: Up to 100% OFF All Plans!</span>
+<div style="display:flex;gap:4px;align-items:center;">
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Days</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Hrs</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Min</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Sec</div></div>
+</div>
+<a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">View Plans →</a>
+</div>
+
+    <nav class="landing-nav">
+        <a href="/" class="logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best"></a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="privacy-hero">
+        <div class="privacy-hero-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+        <div class="privacy-hero-content">
+            <div class="privacy-hero-badge">Legal</div>
+            <h1>Privacy <span>Policy</span></h1>
+            <p>Your privacy matters to us. Learn how we collect, use, and protect your data.</p>
+        </div>
+    </section>
+
+    <div class="privacy-content">
+        <div class="legal-section">
+            <h2>1. <span>Information</span> We Collect</h2>
+            <p>We collect information you provide directly, such as your name, email address, and payment details when you create an account or subscribe to a plan. We also collect data related to your business profiles, review responses, and platform connections that you authorize through our integrations with Google, Facebook, Yelp, and other services.</p>
+            <p>Additionally, we automatically collect certain technical data including your IP address, browser type, device information, operating system, and usage patterns such as pages visited, features used, and time spent on the platform. This helps us improve the Service and deliver a better user experience.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>2. <span>How</span> We Use Your Data</h2>
+            <p>We use the information we collect to provide, maintain, and improve the Service, including generating AI-powered review responses, analyzing sentiment, and managing your connected business profiles. Your data helps us personalize your experience and ensure our AI generates responses that match your brand voice and preferences.</p>
+            <p>We may also use your information to communicate with you about account updates, security alerts, promotional offers, and changes to the Service. We use analytics data to understand how users interact with our platform, identify trends, and develop new features that better serve our customers.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>3. <span>Data</span> Sharing</h2>
+            <p>We do not sell your personal information to third parties. We may share your data with trusted service providers who assist us in operating the platform, such as cloud hosting providers, payment processors, and analytics services. These providers are contractually obligated to protect your information and use it solely for the purposes we specify.</p>
+            <p>We may also share information when required by law, to protect our rights and safety, or in connection with a merger, acquisition, or sale of assets. When data is shared in these contexts, we will notify you and explain any choices you may have regarding your information.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>4. <span>Security</span> Measures</h2>
+            <p>We implement industry-standard security measures including encryption in transit (TLS/SSL), encryption at rest, secure authentication protocols, and regular security audits. Our infrastructure is hosted on SOC 2 compliant cloud providers with robust access controls and monitoring systems.</p>
+            <p>While we take every reasonable precaution to protect your data, no method of storage or transmission over the Internet is 100% secure. We encourage you to use strong passwords and enable two-factor authentication when available to add an extra layer of protection to your account.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>5. <span>Cookies</span> & Tracking</h2>
+            <p>We use cookies and similar tracking technologies to enhance your experience on the platform. Essential cookies are necessary for core functionality like authentication and session management. Analytics cookies help us understand how visitors use the site so we can improve performance and content. Preference cookies remember your settings and choices.</p>
+            <p>You can manage cookie preferences through your browser settings. Disabling essential cookies may affect the functionality of the Service. We do not use advertising cookies or share cookie data with third-party advertisers for targeted marketing purposes.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>6. <span>Your</span> Rights</h2>
+            <p>You have the right to access, correct, update, or delete your personal information at any time through your account settings. If you wish to export a copy of your data, you can request a data portability report through the dashboard or by contacting our support team directly.</p>
+            <p>Depending on your jurisdiction, you may have additional rights under applicable data protection laws, including the right to restrict processing, object to processing, and lodge a complaint with a supervisory authority. We honor all applicable rights under GDPR, CCPA, and other relevant privacy regulations.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>7. <span>Data</span> Retention</h2>
+            <p>We retain your personal information for as long as your account is active or as needed to provide the Service. If you delete your account, we will remove your personal data within 30 days, except where we need to retain certain information for legal, regulatory, or legitimate business purposes.</p>
+            <p>Analytics and aggregated data may be retained in anonymized form beyond this period, as it can no longer be used to identify you. Backup copies of deleted data are purged within 90 days in accordance with our data retention policies.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>8. <span>Children's</span> Privacy</h2>
+            <p>The Service is not intended for individuals under the age of 16. We do not knowingly collect personal information from children. If we become aware that we have collected data from a child under 16, we will take steps to delete that information promptly. If you are a parent or guardian and believe your child has provided personal information, please contact us.</p>
+            <p>We comply with the Children's Online Privacy Protection Act (COPPA) and similar applicable laws. Our platform is designed for business use and we expect all users to meet the minimum age requirements for entering into binding agreements in their jurisdiction.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>9. <span>Changes</span> to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. We will notify you of material changes by posting the updated policy on this page and, where appropriate, by email notification to registered account holders.</p>
+            <p>Your continued use of the Service after any modifications to this Privacy Policy constitutes your acceptance of the updated terms. We encourage you to review this page periodically to stay informed about how we protect your information and data.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>10. <span>Contact</span> Us</h2>
+            <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact our Data Protection Officer at privacy@giveabest.com. We are committed to resolving any privacy-related concerns promptly and transparently.</p>
+            <p>You can also reach our privacy team by mail at Give a Best, Privacy Department, or through our website contact form. We aim to respond to all privacy-related inquiries within five (5) business days of receipt.</p>
+        </div>
+    </div>
+
+    <section class="privacy-footer">
+        <h2>Questions About Privacy?</h2>
+        <p>Our privacy team is dedicated to ensuring your data is handled with the utmost care and transparency.</p>
+        <a href="/contact" class="btn-cta-white">Contact Privacy Team</a>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Give a Best</h3>
+                <p>AI-powered review management that helps businesses turn customer feedback into growth opportunities.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/features">Features</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/register">Get Started</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/about">About</a>
+                <a href="/blog">Blog</a>
+                <a href="/help">Help Center</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="/terms">Terms</a>
+                <a href="/privacy">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Give a Best. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+(function(){var key='gab_sale_end';var end=localStorage.getItem(key);if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}function tick(){var diff=new Date(end)-new Date();if(diff<=0)return;var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');if(de)de.textContent=String(d).padStart(2,'0');if(he)he.textContent=String(h).padStart(2,'0');if(me)me.textContent=String(m).padStart(2,'0');if(se)se.textContent=String(s).padStart(2,'0');}tick();setInterval(tick,1000);})();
+    </script>
+</body>
+</html>

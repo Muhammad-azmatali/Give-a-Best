@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Status - Give a Best</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .status-hero {
+            padding: 160px 40px 100px;
+            text-align: center;
+            background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .status-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(102,126,234,0.25) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 50%, rgba(118,75,162,0.2) 0%, transparent 60%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(-5%,3%) scale(1.05); }
+        }
+        .status-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .status-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 20px; border-radius: 50px; font-size: 13px; font-weight: 600;
+            color: rgba(255,255,255,0.85); margin-bottom: 32px;
+            backdrop-filter: blur(10px); letter-spacing: 1px; text-transform: uppercase;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .status-hero h1 {
+            font-size: 60px; font-weight: 900; line-height: 1.1;
+            margin-bottom: 24px; color: #fff;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .status-hero h1 span {
+            background: linear-gradient(135deg, #667eea 0%, #a78bfa 40%, #f472b6 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .status-hero p {
+            font-size: 20px; color: rgba(255,255,255,0.7); max-width: 620px;
+            margin: 0 auto; line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        .status-hero-orbs { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; }
+        .status-hero-orbs .orb {
+            position: absolute; border-radius: 50%; filter: blur(80px);
+            animation: orbFloat 10s ease-in-out infinite alternate;
+        }
+        .status-hero-orbs .orb:nth-child(1) { width: 400px; height: 400px; background: rgba(102,126,234,0.3); top: -100px; right: -100px; }
+        .status-hero-orbs .orb:nth-child(2) { width: 300px; height: 300px; background: rgba(118,75,162,0.25); bottom: -80px; left: -80px; animation-delay: -3s; }
+        .status-hero-orbs .orb:nth-child(3) { width: 200px; height: 200px; background: rgba(244,114,182,0.2); top: 50%; left: 50%; animation-delay: -6s; }
+        @keyframes orbFloat {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(30px,-30px) scale(1.1); }
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .status-section {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .status-overall {
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 20px;
+            padding: 48px;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .status-overall::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(16,185,129,0.08) 0%, transparent 70%);
+        }
+        .status-overall-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            margin-right: 12px;
+            animation: pulse 2s ease-in-out infinite;
+            vertical-align: middle;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(16,185,129,0); }
+        }
+        .status-overall h2 {
+            font-size: 32px;
+            font-weight: 900;
+            color: #065f46;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .status-overall p {
+            font-size: 16px;
+            color: #047857;
+            position: relative;
+            z-index: 1;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+        .service-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f5;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(102,126,234,0.1);
+        }
+        .service-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #10b981;
+            flex-shrink: 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .service-info {
+            flex: 1;
+        }
+        .service-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 2px;
+        }
+        .service-info span {
+            font-size: 13px;
+            color: #10b981;
+            font-weight: 600;
+        }
+        .service-uptime {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1a202c;
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .service-uptime small {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            color: #718096;
+        }
+
+        .incidents-note {
+            text-align: center;
+            padding: 24px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .incidents-note p {
+            font-size: 15px;
+            color: #718096;
+            font-weight: 500;
+        }
+        .incidents-note .check-icon {
+            color: #10b981;
+            font-size: 18px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .status-footer {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+        .status-footer h2 { font-size: 36px; font-weight: 900; color: #fff; margin-bottom: 16px; }
+        .status-footer p { font-size: 16px; color: rgba(255,255,255,0.85); margin-bottom: 32px; }
+        .status-footer .btn-cta-white {
+            display: inline-flex; align-items: center; padding: 14px 36px;
+            background: #fff; color: #667eea; font-size: 15px; font-weight: 700;
+            border: none; border-radius: 12px; text-decoration: none; transition: all 0.3s;
+        }
+        .status-footer .btn-cta-white:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+
+        @media (max-width: 768px) {
+            .status-hero h1 { font-size: 36px; }
+            .status-section { padding: 60px 24px; }
+            .status-overall { padding: 36px 24px; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:300;">
+<span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+<span style="color:white;font-size:14px;font-weight:600;">🔥 MEGA SALE: Up to 100% OFF All Plans!</span>
+<div style="display:flex;gap:4px;align-items:center;">
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Days</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Hrs</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Min</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Sec</div></div>
+</div>
+<a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">View Plans →</a>
+</div>
+
+    <nav class="landing-nav">
+        <a href="/" class="logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best"></a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="status-hero">
+        <div class="status-hero-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+        <div class="status-hero-content">
+            <div class="status-hero-badge">Infrastructure</div>
+            <h1>System <span>Status</span></h1>
+            <p>Real-time monitoring of all Give a Best services and infrastructure.</p>
+        </div>
+    </section>
+
+    <section class="status-section">
+        <div class="status-overall">
+            <h2><span class="status-overall-dot"></span>All Systems Operational</h2>
+            <p>All services are running smoothly. No issues detected.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-dot"></div>
+                <div class="service-info">
+                    <h4>Web Application</h4>
+                    <span>Operational</span>
+                </div>
+                <div class="service-uptime">
+                    99.99%
+                    <small>uptime</small>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-dot"></div>
+                <div class="service-info">
+                    <h4>AI Engine</h4>
+                    <span>Operational</span>
+                </div>
+                <div class="service-uptime">
+                    99.98%
+                    <small>uptime</small>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-dot"></div>
+                <div class="service-info">
+                    <h4>Google Integration</h4>
+                    <span>Operational</span>
+                </div>
+                <div class="service-uptime">
+                    99.97%
+                    <small>uptime</small>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-dot"></div>
+                <div class="service-info">
+                    <h4>Facebook Integration</h4>
+                    <span>Operational</span>
+                </div>
+                <div class="service-uptime">
+                    99.96%
+                    <small>uptime</small>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-dot"></div>
+                <div class="service-info">
+                    <h4>API</h4>
+                    <span>Operational</span>
+                </div>
+                <div class="service-uptime">
+                    99.99%
+                    <small>uptime</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="incidents-note">
+            <p><span class="check-icon">✓</span>No incidents reported in the past 90 days.</p>
+        </div>
+    </section>
+
+    <section class="status-footer">
+        <h2>Need Help?</h2>
+        <p>If you experience any issues, reach out to our support team for immediate assistance.</p>
+        <a href="/contact" class="btn-cta-white">Contact Support</a>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Give a Best</h3>
+                <p>AI-powered review management that helps businesses turn customer feedback into growth opportunities.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/features">Features</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/register">Get Started</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/about">About</a>
+                <a href="/blog">Blog</a>
+                <a href="/help">Help Center</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="/terms">Terms</a>
+                <a href="/privacy">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Give a Best. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+(function(){var key='gab_sale_end';var end=localStorage.getItem(key);if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}function tick(){var diff=new Date(end)-new Date();if(diff<=0)return;var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');if(de)de.textContent=String(d).padStart(2,'0');if(he)he.textContent=String(h).padStart(2,'0');if(me)me.textContent=String(m).padStart(2,'0');if(se)se.textContent=String(s).padStart(2,'0');}tick();setInterval(tick,1000);})();
+    </script>
+</body>
+</html>

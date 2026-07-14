@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Give a Best</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* ==================== ABOUT HERO ==================== */
+        .about-hero {
+            padding: 160px 40px 100px;
+            text-align: center;
+            background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(102,126,234,0.25) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 50%, rgba(118,75,162,0.2) 0%, transparent 60%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-5%, 3%) scale(1.05); }
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .about-hero h1 {
+            font-size: 60px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #fff;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .about-hero h1 span {
+            background: linear-gradient(135deg, #667eea 0%, #a78bfa 40%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.7);
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .about-hero-orbs {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .about-hero-orbs .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: orbFloat 10s ease-in-out infinite alternate;
+        }
+
+        .about-hero-orbs .orb:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: rgba(102,126,234,0.3);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .about-hero-orbs .orb:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: rgba(118,75,162,0.25);
+            bottom: -80px;
+            left: -80px;
+            animation-delay: -3s;
+        }
+
+        .about-hero-orbs .orb:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            background: rgba(244,114,182,0.2);
+            top: 50%;
+            left: 50%;
+            animation-delay: -6s;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== MISSION CARDS ==================== */
+        .mission-section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .mission-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f5;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .mission-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(102,126,234,0.15);
+        }
+
+        .mission-card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .mission-card:nth-child(1) .mission-card-icon {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+        }
+
+        .mission-card:nth-child(2) .mission-card-icon {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+        }
+
+        .mission-card:nth-child(3) .mission-card-icon {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+        }
+
+        .mission-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #1a202c;
+        }
+
+        .mission-card p {
+            font-size: 15px;
+            color: #718096;
+            line-height: 1.8;
+        }
+
+        /* ==================== OUR STORY ==================== */
+        .story-section {
+            padding: 100px 40px;
+            background: linear-gradient(180deg, #f7f8ff 0%, #f0f2f5 100%);
+        }
+
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .story-text .section-label {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .story-text h2 {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            color: #1a202c;
+        }
+
+        .story-text h2 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .story-text p {
+            font-size: 17px;
+            color: #718096;
+            line-height: 1.85;
+            margin-bottom: 20px;
+        }
+
+        .story-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .story-visual-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .story-visual-card .big-number {
+            font-size: 72px;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .story-visual-card .big-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 24px;
+        }
+
+        .story-stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .story-stat {
+            text-align: center;
+        }
+
+        .story-stat .num {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a202c;
+        }
+
+        .story-stat .lbl {
+            font-size: 12px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .story-visual-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 20px;
+            left: 20px;
+            border-radius: 24px;
+            border: 2px dashed rgba(102,126,234,0.2);
+            z-index: 0;
+        }
+
+        .floating-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .floating-dots .dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(102,126,234,0.15);
+            animation: dotFloat 6s ease-in-out infinite;
+        }
+
+        .floating-dots .dot:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .floating-dots .dot:nth-child(2) { top: 80%; left: 15%; animation-delay: -1s; width: 12px; height: 12px; background: rgba(118,75,162,0.15); }
+        .floating-dots .dot:nth-child(3) { top: 20%; right: 10%; animation-delay: -2s; width: 6px; height: 6px; }
+        .floating-dots .dot:nth-child(4) { bottom: 10%; right: 5%; animation-delay: -3s; width: 10px; height: 10px; background: rgba(244,114,182,0.15); }
+
+        @keyframes dotFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.2); }
+        }
+
+        /* ==================== TIMELINE ==================== */
+        .timeline-section {
+            padding: 100px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-section .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea, #764ba2, #667eea);
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f5;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(102,126,234,0.12);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient);
+            border: 4px solid #fff;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.2);
+            z-index: 2;
+        }
+
+        .timeline-year {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(102,126,234,0.08);
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-content h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1a202c;
+        }
+
+        .timeline-content p {
+            font-size: 15px;
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        /* ==================== TEAM SECTION ==================== */
+        .team-section {
+            padding: 100px 40px;
+            background: linear-gradient(180deg, #f7f8ff 0%, #f0f2f5 100%);
+        }
+
+        .team-section .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .team-grid-about {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card-about {
+            background: #fff;
+            border-radius: 20px;
+            padding: 36px 24px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f5;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card-about::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            background: var(--gradient);
+            transition: height 0.4s ease;
+            z-index: 0;
+        }
+
+        .team-card-about:hover::after {
+            height: 100%;
+        }
+
+        .team-card-about:hover {
+            transform: translateY(-8px);
+        }
+
+        .team-card-about:hover * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .team-card-about:hover .team-avatar-about {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .team-card-about:hover h4,
+        .team-card-about:hover .team-role-about,
+        .team-card-about:hover p {
+            color: #fff;
+        }
+
+        .team-avatar-about {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border: 3px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 20px;
+            transition: all 0.4s;
+        }
+
+        .team-card-about h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #1a202c;
+            transition: color 0.4s;
+        }
+
+        .team-role-about {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+            transition: color 0.4s;
+        }
+
+        .team-card-about p {
+            font-size: 14px;
+            color: #718096;
+            line-height: 1.7;
+            transition: color 0.4s;
+        }
+
+        /* ==================== VALUES SECTION ==================== */
+        .values-section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .values-section .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .value-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px 28px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f5;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(102,126,234,0.12);
+        }
+
+        .value-number {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 64px;
+            font-weight: 900;
+            background: linear-gradient(135deg, rgba(102,126,234,0.08), rgba(118,75,162,0.05));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .value-card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 20px;
+            background: var(--gradient);
+            color: #fff;
+        }
+
+        .value-card h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a202c;
+        }
+
+        .value-card p {
+            font-size: 14px;
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        /* ==================== ABOUT CTA ==================== */
+        .about-cta {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: ctaPulse 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes ctaPulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .about-cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-cta h2 {
+            font-size: 44px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .about-cta p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-cta .btn-cta-white {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 40px;
+            background: #fff;
+            color: #667eea;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .about-cta .btn-cta-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            color: #5a67d8;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .team-grid-about { grid-template-columns: repeat(2, 1fr); }
+            .values-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 { font-size: 36px; }
+            .about-hero p { font-size: 17px; }
+            .mission-grid { grid-template-columns: 1fr; }
+            .story-container { grid-template-columns: 1fr; gap: 40px; }
+            .story-text h2 { font-size: 32px; }
+            .timeline::before { left: 20px; }
+            .timeline-item,
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                flex-direction: row;
+                padding-left: 50px;
+            }
+            .timeline-content { width: 100%; }
+            .timeline-dot {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+            .team-grid-about { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .values-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .about-cta h2 { font-size: 32px; }
+            .story-visual-card .big-number { font-size: 56px; }
+        }
+    </style>
+</head>
+<body>
+    <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:300;">
+    <span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+    <span style="color:white;font-size:14px;font-weight:600;">🔥 MEGA SALE: Up to 100% OFF All Plans!</span>
+    <div style="display:flex;gap:4px;align-items:center;">
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Days</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Hrs</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Min</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Sec</div></div>
+    </div>
+    <a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">View Plans →</a>
+    </div>
+    <nav class="landing-nav">
+        <a href="/" class="logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best"></a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/about" class="active">About</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="about-hero">
+        <div class="about-hero-orbs">
+            <div class="orb"></div>
+            <div class="orb"></div>
+            <div class="orb"></div>
+        </div>
+        <div class="about-hero-content">
+            <div class="about-hero-badge">Our Story</div>
+            <h1>Built to Help Businesses <span>Give Their Best</span></h1>
+            <p>We believe every business deserves a great reputation, and every customer deserves to be heard. Here's how we're making that happen.</p>
+        </div>
+    </section>
+
+    <section class="mission-section">
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-card-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>Empower every business with AI-driven review management that transforms customer feedback into actionable growth opportunities, saving time while building trust.</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-card-icon">🔭</div>
+                <h3>Our Vision</h3>
+                <p>Become the world's leading platform for online reputation management, where every business can effortlessly turn reviews into revenue and build lasting customer relationships.</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-card-icon">💎</div>
+                <h3>Our Values</h3>
+                <p>Innovation drives us forward, transparency builds trust, and customer success is our north star. We believe in doing right by the businesses we serve every single day.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="story-container">
+            <div class="story-text">
+                <div class="section-label">Our Journey</div>
+                <h2>From a Simple Idea to a <span>Global Platform</span></h2>
+                <p>We saw businesses struggling to keep up with the flood of reviews across multiple platforms. Small business owners were spending hours crafting responses instead of focusing on what they do best. That's when we decided to build Give a Best &mdash; an AI-powered platform that handles review responses so you don't have to.</p>
+                <p>Every review is an opportunity. A negative review is a chance to win back a customer. A positive review is a chance to build loyalty. Our AI understands this and crafts responses that turn every interaction into a positive moment for your brand. We're not just building software &mdash; we're building a future where every business can give their absolute best.</p>
+            </div>
+            <div class="story-visual">
+                <div class="floating-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="story-visual-card">
+                    <div class="big-number">10K+</div>
+                    <div class="big-label">Reviews Handled Monthly</div>
+                    <div class="story-stats-row">
+                        <div class="story-stat">
+                            <div class="num">98%</div>
+                            <div class="lbl">Satisfaction</div>
+                        </div>
+                        <div class="story-stat">
+                            <div class="num">500+</div>
+                            <div class="lbl">Businesses</div>
+                        </div>
+                        <div class="story-stat">
+                            <div class="num">24/7</div>
+                            <div class="lbl">Support</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-visual-decoration"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="section-header">
+            <h2>Our <span>Milestones</span></h2>
+            <p style="font-size:18px;color:#718096;max-width:500px;margin:0 auto;">Every great journey has defining moments. Here are ours.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <h4>Founded</h4>
+                    <p>Started with a vision to help businesses manage their online reputation effortlessly through the power of artificial intelligence.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2025</div>
+                    <h4>AI Launch</h4>
+                    <p>Launched our AI-powered review engine, capable of crafting personalized, empathetic responses that match each business's unique brand voice.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2025</div>
+                    <h4>1000+ Businesses</h4>
+                    <p>Reached the milestone of serving over 1000 businesses, handling thousands of reviews across Google, Facebook, and Yelp platforms.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2026</div>
+                    <h4>Global Expansion</h4>
+                    <p>Expanding worldwide with multi-language support, new platform integrations, and enterprise solutions for businesses of all sizes.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="section-header">
+            <h2>Meet the <span>Team</span></h2>
+            <p style="font-size:18px;color:#718096;max-width:500px;margin:0 auto;">The passionate people behind Give a Best.</p>
+        </div>
+        <div class="team-grid-about">
+            <div class="team-card-about">
+                <div class="team-avatar-about">🤖</div>
+                <h4>AI Development</h4>
+                <div class="team-role-about">Core Engine</div>
+                <p>Building the intelligence behind every response with cutting-edge machine learning.</p>
+            </div>
+            <div class="team-card-about">
+                <div class="team-avatar-about">🎨</div>
+                <h4>Design Team</h4>
+                <div class="team-role-about">User Experience</div>
+                <p>Making reputation management beautiful, intuitive, and effortless for everyone.</p>
+            </div>
+            <div class="team-card-about">
+                <div class="team-avatar-about">🤝</div>
+                <h4>Support Team</h4>
+                <div class="team-role-about">Customer Success</div>
+                <p>Always here to help you give your best, with dedicated 24/7 assistance.</p>
+            </div>
+            <div class="team-card-about">
+                <div class="team-avatar-about">🚀</div>
+                <h4>Marketing</h4>
+                <div class="team-role-about">Growth</div>
+                <p>Spreading the word and helping businesses discover the power of AI reviews.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="section-header">
+            <h2>What We <span>Stand For</span></h2>
+            <p style="font-size:18px;color:#718096;max-width:500px;margin:0 auto;">The principles that guide every decision we make.</p>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-number">01</div>
+                <div class="value-card-icon">💡</div>
+                <h4>Innovation</h4>
+                <p>We constantly push boundaries with AI technology to deliver smarter, faster, and more personalized review management solutions.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-number">02</div>
+                <div class="value-card-icon">⭐</div>
+                <h4>Quality</h4>
+                <p>Every response our AI generates is crafted with care, ensuring it reflects your brand's voice and meets the highest standards.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-number">03</div>
+                <div class="value-card-icon">🛡️</div>
+                <h4>Trust</h4>
+                <p>Transparency and data security are at our core. We earn your trust through honest practices and robust privacy protections.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-number">04</div>
+                <div class="value-card-icon">📈</div>
+                <h4>Growth</h4>
+                <p>Your success is our success. We're committed to helping every business grow through better reputation management.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-cta">
+        <div class="about-cta-content">
+            <h2>Join Us on the Journey</h2>
+            <p>We're just getting started. Be part of the future of review management and help us build something extraordinary.</p>
+            <a href="/register" class="btn-cta-white">Get Started Free</a>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Give a Best</h3>
+                <p>AI-powered review management that helps businesses turn customer feedback into growth opportunities.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/features">Features</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/register">Get Started</a>
+                <a href="/login">Sign In</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/about">About Us</a>
+                <a href="/contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Give a Best. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+    (function(){var key='gab_sale_end';var end=localStorage.getItem(key);if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}function tick(){var diff=new Date(end)-new Date();if(diff<=0)return;var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');if(de)de.textContent=String(d).padStart(2,'0');if(he)he.textContent=String(h).padStart(2,'0');if(me)me.textContent=String(m).padStart(2,'0');if(se)se.textContent=String(s).padStart(2,'0');}tick();setInterval(tick,1000);})();
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give a Best - Manage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:250;">
+    <span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+    <span style="color:white;font-size:14px;font-weight:600;">🔥 MEGA SALE: Up to 100% OFF All Plans!</span>
+    <div style="display:flex;gap:4px;align-items:center;">
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Days</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Hrs</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Min</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Sec</div></div>
+    </div>
+    <a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">View Plans →</a>
+    </div>
+
+    <div class="app-layout">
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best">
+                <p>Review Management</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="/dashboard" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="/manage" class="nav-item active"><span>🏢</span> Manage</a>
+                <a href="/integrations" class="nav-item"><span>🔗</span> Integrations</a>
+                <a href="/analytics" class="nav-item"><span>📈</span> Analytics</a>
+                <a href="/settings" class="nav-item"><span>⚙️</span> Settings</a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">{{ user.email[0].upper() }}</div>
+                    <div class="user-details">
+                        <div class="name">{{ user.email }}</div>
+                        <div class="tier">{{ user.subscription_tier }} Plan</div>
+                    </div>
+                </div>
+                <a href="/logout" class="nav-item" style="margin-top:12px;color:#e53e3e;"><span>🚪</span> Sign Out</a>
+            </div>
+        </nav>
+        <div class="main-content">
+            <div class="page-header">
+                <h1>🏢 Manage Your Business</h1>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#667eea,#764ba2);border-radius:16px;padding:32px;color:white;margin-bottom:32px;">
+                <h2 style="font-size:24px;font-weight:800;margin-bottom:8px;">Business Overview</h2>
+                <p style="opacity:0.9;font-size:15px;">Manage your connected platforms, view business details, and monitor your online presence.</p>
+            </div>
+
+            <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;">Connected Platforms</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:40px;">
+                {% for channel in channels %}
+                <div style="background:var(--card-bg);border-radius:16px;padding:24px;box-shadow:var(--shadow);border-left:4px solid {% if channel.platform_name == 'Google' %}#4285f4{% elif channel.platform_name == 'Facebook' %}#1877f2{% else %}#d32323{% endif %};">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                        <span class="platform-badge {{ channel.platform_name }}">{{ channel.platform_name|capitalize }}</span>
+                        <span style="color:#48bb78;font-size:12px;font-weight:600;">● Connected</span>
+                    </div>
+                    <h4 style="font-size:16px;font-weight:600;margin-bottom:4px;">{{ channel.business_name or 'Connected Business' }}</h4>
+                    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">ID: {{ channel.platform_account_id[:20] }}{% if channel.platform_account_id and channel.platform_account_id|length > 20 %}...{% endif %}</p>
+                    <button style="color:#e53e3e;font-size:13px;font-weight:600;background:none;border:none;cursor:pointer;" onclick="disconnectChannel({{ channel.channel_id }})">Disconnect</button>
+                </div>
+                {% endfor %}
+                {% if not channels %}
+                <div style="grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--card-bg);border-radius:16px;box-shadow:var(--shadow);">
+                    <div style="font-size:48px;margin-bottom:16px;">🔗</div>
+                    <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">No Platforms Connected</h3>
+                    <p style="font-size:15px;color:var(--text-secondary);margin-bottom:20px;">Connect your first platform to start managing reviews</p>
+                    <a href="/integrations" class="btn btn-primary" style="width:auto;display:inline-flex;">Connect Platform</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;">Quick Actions</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:40px;">
+                <a href="/integrations" style="background:var(--card-bg);border-radius:12px;padding:24px;box-shadow:var(--shadow);text-decoration:none;text-align:center;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+                    <div style="font-size:32px;margin-bottom:8px;">🔗</div>
+                    <h4 style="font-size:15px;font-weight:700;color:var(--text);">Add Platform</h4>
+                </a>
+                <a href="/dashboard" style="background:var(--card-bg);border-radius:12px;padding:24px;box-shadow:var(--shadow);text-decoration:none;text-align:center;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+                    <div style="font-size:32px;margin-bottom:8px;">📊</div>
+                    <h4 style="font-size:15px;font-weight:700;color:var(--text);">View Dashboard</h4>
+                </a>
+                <a href="/analytics" style="background:var(--card-bg);border-radius:12px;padding:24px;box-shadow:var(--shadow);text-decoration:none;text-align:center;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+                    <div style="font-size:32px;margin-bottom:8px;">📈</div>
+                    <h4 style="font-size:15px;font-weight:700;color:var(--text);">Analytics</h4>
+                </a>
+                <a href="/settings" style="background:var(--card-bg);border-radius:12px;padding:24px;box-shadow:var(--shadow);text-decoration:none;text-align:center;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+                    <div style="font-size:32px;margin-bottom:8px;">⚙️</div>
+                    <h4 style="font-size:15px;font-weight:700;color:var(--text);">Settings</h4>
+                </a>
+            </div>
+        </div>
+    </div>
+    <script>
+    async function disconnectChannel(channelId) {
+        if (!confirm('Disconnect this platform?')) return;
+        try {
+            const res = await fetch(`/api/disconnect/${channelId}`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                showToast('Platform disconnected', 'success');
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                showToast(data.message || 'Failed', 'error');
+            }
+        } catch(e) { showToast('Network error', 'error'); }
+    }
+    function showToast(msg, type) {
+        var t = document.createElement('div');
+        t.textContent = msg;
+        t.style.cssText = 'position:fixed;top:20px;right:20px;padding:12px 20px;border-radius:10px;color:white;font-weight:600;font-size:14px;z-index:9999;background:' + (type==='success'?'#48bb78':type==='error'?'#e53e3e':'#667eea');
+        document.body.appendChild(t);
+        setTimeout(()=>t.remove(), 3500);
+    }
+    (function(){var key='gab_sale_end';var end=localStorage.getItem(key);if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}function tick(){var diff=new Date(end)-new Date();if(diff<=0)return;var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');if(de)de.textContent=String(d).padStart(2,'0');if(he)he.textContent=String(h).padStart(2,'0');if(me)me.textContent=String(m).padStart(2,'0');if(se)se.textContent=String(s).padStart(2,'0');}tick();setInterval(tick,1000);})();
+    </script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give a Best - Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .blog-hero {
+            padding: 80px 48px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .blog-hero::before {
+            content: '';
+            position: absolute;
+            top: -20%; left: -10%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(102,126,234,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .blog-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; right: -5%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(240,147,251,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .blog-hero h1 {
+            font-size: 52px; font-weight: 900; letter-spacing: -0.03em;
+            margin-bottom: 16px; position: relative; z-index: 1;
+        }
+        .blog-hero p {
+            font-size: 18px; color: var(--text-muted); max-width: 560px;
+            margin: 0 auto; position: relative; z-index: 1; line-height: 1.7;
+        }
+        .blog-hero .search-bar {
+            max-width: 480px; margin: 28px auto 0; position: relative; z-index: 1;
+        }
+        .blog-hero .search-bar input {
+            width: 100%; padding: 14px 20px 14px 48px;
+            border: 2px solid rgba(255,255,255,0.1); border-radius: 14px;
+            font-size: 15px; font-family: inherit;
+            background: rgba(255,255,255,0.05); color: var(--text);
+            backdrop-filter: blur(10px); outline: none;
+            transition: border-color 0.3s;
+        }
+        .blog-hero .search-bar input::placeholder { color: var(--text-muted); }
+        .blog-hero .search-bar input:focus { border-color: var(--primary); }
+        .blog-hero .search-bar .search-icon {
+            position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+            font-size: 18px; color: var(--text-muted);
+        }
+
+        .blog-tags {
+            display: flex; justify-content: center; gap: 10px;
+            margin: 32px auto 0; position: relative; z-index: 1; flex-wrap: wrap;
+        }
+        .blog-tag-btn {
+            padding: 8px 20px; border-radius: 50px; font-size: 13px; font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
+            color: var(--text-muted); cursor: pointer; transition: all 0.3s;
+            font-family: inherit;
+        }
+        .blog-tag-btn:hover, .blog-tag-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff; border-color: transparent;
+        }
+
+        .featured-section {
+            max-width: 1280px; margin: 0 auto; padding: 48px 48px 0;
+        }
+        .featured-card {
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 0;
+            background: rgba(255,255,255,0.03); backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.06); border-radius: 24px;
+            overflow: hidden; transition: all 0.4s;
+        }
+        .featured-card:hover {
+            border-color: rgba(102,126,234,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 60px rgba(102,126,234,0.08);
+        }
+        .featured-img {
+            background: linear-gradient(135deg, rgba(102,126,234,0.25), rgba(118,75,162,0.25), rgba(240,147,251,0.15));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 80px; min-height: 320px; position: relative; overflow: hidden;
+        }
+        .featured-img::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .featured-body { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .featured-body .tag {
+            display: inline-block; padding: 5px 14px; border-radius: 50px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; margin-bottom: 16px; width: fit-content;
+        }
+        .featured-body h2 { font-size: 28px; font-weight: 800; margin-bottom: 12px; line-height: 1.25; }
+        .featured-body h2 a { color: var(--text); text-decoration: none; transition: color 0.3s; }
+        .featured-body h2 a:hover { color: var(--primary); }
+        .featured-body .meta { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+        .featured-body p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+        .featured-body .read-more {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--primary); font-size: 14px; font-weight: 600;
+            text-decoration: none; transition: gap 0.3s;
+        }
+        .featured-body .read-more:hover { gap: 12px; }
+
+        .blog-section { padding: 48px 48px 100px; max-width: 1280px; margin: 0 auto; }
+        .section-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        .section-header h2 { font-size: 24px; font-weight: 800; }
+        .section-header .view-all {
+            font-size: 14px; font-weight: 600; color: var(--primary);
+            text-decoration: none; transition: opacity 0.3s;
+        }
+        .section-header .view-all:hover { opacity: 0.8; }
+
+        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .blog-card {
+            background: rgba(255,255,255,0.03); backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.06); border-radius: 20px;
+            overflow: hidden; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            display: flex; flex-direction: column;
+        }
+        .blog-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(102,126,234,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 40px rgba(102,126,234,0.1);
+        }
+        .blog-card-img {
+            height: 180px; display: flex; align-items: center;
+            justify-content: center; font-size: 48px; position: relative;
+        }
+        .blog-card-img::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 40px; background: linear-gradient(transparent, rgba(15,15,26,0.5));
+        }
+        .blog-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+        .blog-card-tag {
+            display: inline-block; padding: 4px 12px; border-radius: 50px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; margin-bottom: 12px; width: fit-content;
+        }
+        .blog-card-tag.product { background: linear-gradient(135deg, rgba(102,126,234,0.15), rgba(118,75,162,0.15)); color: #a78bfa; border: 1px solid rgba(102,126,234,0.2); }
+        .blog-card-tag.tips { background: linear-gradient(135deg, rgba(72,187,120,0.15), rgba(56,178,172,0.15)); color: #48bb78; border: 1px solid rgba(72,187,120,0.2); }
+        .blog-card-tag.story { background: linear-gradient(135deg, rgba(237,137,54,0.15), rgba(236,201,75,0.15)); color: #ed8936; border: 1px solid rgba(237,137,54,0.2); }
+        .blog-card-tag.industry { background: linear-gradient(135deg, rgba(240,147,251,0.15), rgba(102,126,234,0.15)); color: #f093fb; border: 1px solid rgba(240,147,251,0.2); }
+        .blog-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; line-height: 1.35; }
+        .blog-card h3 a { color: var(--text); text-decoration: none; transition: color 0.3s; }
+        .blog-card h3 a:hover { color: var(--primary); }
+        .blog-card .blog-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .blog-card .blog-meta .read-time { background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+        .blog-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; flex: 1; }
+
+        .newsletter-section {
+            max-width: 700px; margin: 0 auto; padding: 0 48px 100px; text-align: center;
+        }
+        .newsletter-card {
+            background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+            border: 1px solid rgba(102,126,234,0.2); border-radius: 24px;
+            padding: 48px 40px;
+        }
+        .newsletter-card h2 { font-size: 28px; font-weight: 800; margin-bottom: 12px; }
+        .newsletter-card p { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
+        .newsletter-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; }
+        .newsletter-form input {
+            flex: 1; padding: 12px 18px; border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px; font-size: 14px; font-family: inherit;
+            background: rgba(255,255,255,0.05); color: var(--text); outline: none;
+        }
+        .newsletter-form input:focus { border-color: var(--primary); }
+        .newsletter-form button {
+            padding: 12px 24px; border: none; border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+            font-family: inherit; white-space: nowrap;
+        }
+
+        @media (max-width: 1024px) {
+            .blog-grid { grid-template-columns: repeat(2, 1fr); }
+            .featured-card { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .blog-hero { padding: 60px 20px 40px; }
+            .blog-hero h1 { font-size: 32px; }
+            .featured-section, .blog-section, .newsletter-section { padding-left: 20px; padding-right: 20px; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .featured-body { padding: 24px; }
+            .featured-body h2 { font-size: 22px; }
+            .newsletter-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:250;">
+    <span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+    <span style="color:white;font-size:14px;font-weight:600;">🔥 MEGA SALE: Up to 100% OFF All Plans!</span>
+    <div style="display:flex;gap:4px;align-items:center;">
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Days</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Hrs</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Min</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Sec</div></div>
+    </div>
+    <a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">View Plans →</a>
+    </div>
+
+    <nav class="landing-nav">
+        <a href="/" class="logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best"></a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="blog-hero">
+        <h1>Insights & <span class="gradient-text">Stories</span></h1>
+        <p>Tips, guides, and real-world stories about AI-powered review management and building a stellar online reputation.</p>
+        <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="blogSearch" placeholder="Search articles..." oninput="filterBlog()">
+        </div>
+        <div class="blog-tags">
+            <button class="blog-tag-btn active" onclick="filterTag(this, 'all')">All Posts</button>
+            <button class="blog-tag-btn" onclick="filterTag(this, 'product')">Product</button>
+            <button class="blog-tag-btn" onclick="filterTag(this, 'tips')">Tips & Guides</button>
+            <button class="blog-tag-btn" onclick="filterTag(this, 'story')">Stories</button>
+            <button class="blog-tag-btn" onclick="filterTag(this, 'industry')">Industry</button>
+        </div>
+    </section>
+
+    <!-- Featured Post -->
+    <section class="featured-section">
+        <div class="featured-card" data-tag="product" data-title="10 ways ai is revolutionizing review management discover how artificial intelligence">
+            <div class="featured-img">🤖</div>
+            <div class="featured-body">
+                <span class="blog-card-tag product">Featured</span>
+                <h2><a href="#">10 Ways AI Is Revolutionizing Review Management in 2026</a></h2>
+                <div class="meta">July 10, 2026 · 8 min read</div>
+                <p>From automated responses to real-time sentiment analysis, AI is transforming how businesses handle customer feedback. Discover the top 10 ways artificial intelligence is reshaping the review management landscape and helping businesses build stronger reputations.</p>
+                <a href="#" class="read-more">Read Article →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="blog-section">
+        <div class="section-header">
+            <h2>Latest Articles</h2>
+        </div>
+        <div class="blog-grid" id="blogGrid">
+            <article class="blog-card" data-tag="tips" data-title="how to respond to negative reviews complete guide learn the art turning">
+                <div class="blog-card-img" style="background:linear-gradient(135deg, rgba(72,187,120,0.2), rgba(56,178,172,0.2));">💬</div>
+                <div class="blog-card-body">
+                    <span class="blog-card-tag tips">Tips</span>
+                    <h3><a href="#">How to Respond to Negative Reviews: A Complete Guide</a></h3>
+                    <div class="blog-meta">Jul 8, 2026 <span class="read-time">6 min read</span></div>
+                    <p>Learn the art of turning negative reviews into positive experiences with our step-by-step guide for crafting empathetic, professional responses that win customers back.</p>
+                </div>
+            </article>
+            <article class="blog-card" data-tag="tips" data-title="5 star review strategies every business needs proven increase">
+                <div class="blog-card-img" style="background:linear-gradient(135deg, rgba(236,201,75,0.2), rgba(237,137,54,0.2));">⭐</div>
+                <div class="blog-card-body">
+                    <span class="blog-card-tag tips">Tips</span>
+                    <h3><a href="#">5 Star Review Strategies Every Business Needs</a></h3>
+                    <div class="blog-meta">Jul 3, 2026 <span class="read-time">5 min read</span></div>
+                    <p>Proven strategies to increase your star ratings and build a stellar online reputation that attracts more customers and drives revenue growth.</p>
+                </div>
+            </article>
+            <article class="blog-card" data-tag="product" data-title="why multi-platform review monitoring matters customers leave reviews everywhere">
+                <div class="blog-card-img" style="background:linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));">🔗</div>
+                <div class="blog-card-body">
+                    <span class="blog-card-tag product">Product</span>
+                    <h3><a href="#">Why Multi-Platform Review Monitoring Matters</a></h3>
+                    <div class="blog-meta">Jun 28, 2026 <span class="read-time">4 min read</span></div>
+                    <p>Your customers leave reviews everywhere. Learn why monitoring Google, Facebook, and Yelp from one place is critical for your business success.</p>
+                </div>
+            </article>
+            <article class="blog-card" data-tag="story" data-title="customer story how we helped a restaurant boost ratings google">
+                <div class="blog-card-img" style="background:linear-gradient(135deg, rgba(237,137,54,0.2), rgba(236,201,75,0.15));">🍽️</div>
+                <div class="blog-card-body">
+                    <span class="blog-card-tag story">Story</span>
+                    <h3><a href="#">Customer Story: How a Restaurant Boosted Ratings from 3.5 to 4.7</a></h3>
+                    <div class="blog-meta">Jun 20, 2026 <span class="read-time">7 min read</span></div>
+                    <p>Read how a local restaurant improved their Google rating from 3.5 to 4.7 stars in just 60 days using Give a Best's AI-powered response system.</p>
+                </div>
+            </article>
+            <article class="blog-card" data-tag="industry" data-title="future online reputation 2026 explore emerging trends management how ai shape">
+                <div class="blog-card-img" style="background:linear-gradient(135deg, rgba(240,147,251,0.2), rgba(102,126,234,0.15));">🔮</div>
+                <div class="blog-card-body">
+                    <span class="blog-card-tag industry">Industry</span>
+                    <h3><a href="#">The Future of Online Reputation Management in 2026</a></h3>
+                    <div class="blog-meta">Jun 15, 2026 <span class="read-time">6 min read</span></div>
+                    <p>Explore emerging trends in online reputation management and how AI will shape the future of customer engagement and brand perception.</p>
+                </div>
+            </article>
+            <article class="blog-card" data-tag="tips" data-title="response time matters why replying reviews quickly boosts retention">
+                <div class="blog-card-img" style="background:linear-gradient(135deg, rgba(72,187,120,0.15), rgba(102,126,234,0.15));">⚡</div>
+                <div class="blog-card-body">
+                    <span class="blog-card-tag tips">Tips</span>
+                    <h3><a href="#">Response Time Matters: Why Speed Boosts Customer Retention</a></h3>
+                    <div class="blog-meta">Jun 10, 2026 <span class="read-time">4 min read</span></div>
+                    <p>Studies show that responding to reviews within 24 hours increases customer retention by 33%. Here's how AI helps you never miss a beat.</p>
+                </div>
+            </article>
+            <article class="blog-card" data-tag="story" data-title="small business big results how a bakery doubled foot traffic">
+                <div class="blog-card-img" style="background:linear-gradient(135deg, rgba(237,137,54,0.15), rgba(236,201,75,0.2));">🧁</div>
+                <div class="blog-card-body">
+                    <span class="blog-card-tag story">Story</span>
+                    <h3><a href="#">Small Business, Big Results: How a Bakery Doubled Foot Traffic</a></h3>
+                    <div class="blog-meta">Jun 5, 2026 <span class="read-time">5 min read</span></div>
+                    <p>A family-owned bakery transformed their online reputation with Give a Best, resulting in a 2x increase in daily customers within 3 months.</p>
+                </div>
+            </article>
+            <article class="blog-card" data-tag="industry" data-title="social proof revolution why reviews drive more sales than advertising">
+                <div class="blog-card-img" style="background:linear-gradient(135deg, rgba(240,147,251,0.15), rgba(118,75,162,0.2));">📱</div>
+                <div class="blog-card-body">
+                    <span class="blog-card-tag industry">Industry</span>
+                    <h3><a href="#">The Social Proof Revolution: Why Reviews Beat Ads</a></h3>
+                    <div class="blog-meta">May 28, 2026 <span class="read-time">6 min read</span></div>
+                    <p>Consumers trust reviews 12x more than traditional advertising. Discover why building a strong review profile is your most powerful marketing tool.</p>
+                </div>
+            </article>
+            <article class="blog-card" data-tag="product" data-title="introducing custom ai prompts tailor responses match brand voice">
+                <div class="blog-card-img" style="background:linear-gradient(135deg, rgba(102,126,234,0.2), rgba(240,147,251,0.15));">✨</div>
+                <div class="blog-card-body">
+                    <span class="blog-card-tag product">Product</span>
+                    <h3><a href="#">Introducing Custom AI Prompts: Tailor Responses to Your Brand</a></h3>
+                    <div class="blog-meta">May 20, 2026 <span class="read-time">3 min read</span></div>
+                    <p>Now you can customize AI response prompts to match your brand's unique voice and tone. Learn how to set up custom prompts in under 2 minutes.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="newsletter-card">
+            <h2>Stay in the Loop</h2>
+            <p>Get the latest tips on review management and AI-powered reputation building, delivered to your inbox.</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email">
+                <button onclick="alert('Thanks for subscribing!')">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Give a Best</h3>
+                <p>AI-powered review management that helps businesses turn customer feedback into growth opportunities.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/features">Features</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/register">Get Started</a>
+                <a href="/login">Sign In</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/about">About Us</a>
+                <a href="/blog">Blog</a>
+                <a href="/contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Give a Best. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            document.querySelector('.landing-nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        let activeTag = 'all';
+
+        function filterTag(btn, tag) {
+            activeTag = tag;
+            document.querySelectorAll('.blog-tag-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilters();
+        }
+
+        function filterBlog() {
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('blogSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('#blogGrid .blog-card');
+            const featured = document.querySelector('.featured-card');
+
+            cards.forEach(card => {
+                const matchTag = activeTag === 'all' || card.dataset.tag === activeTag;
+                const matchSearch = !search || card.dataset.title.includes(search);
+                card.style.display = (matchTag && matchSearch) ? '' : 'none';
+            });
+
+            if (featured) {
+                const matchTag = activeTag === 'all' || featured.dataset.tag === activeTag;
+                const matchSearch = !search || featured.dataset.title.includes(search);
+                featured.parentElement.style.display = (matchTag && matchSearch) ? '' : 'none';
+            }
+        }
+    </script>
+    <script>
+    (function(){var key='gab_sale_end';var end=localStorage.getItem(key);if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}function tick(){var diff=new Date(end)-new Date();if(diff<=0)return;var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');if(de)de.textContent=String(d).padStart(2,'0');if(he)he.textContent=String(h).padStart(2,'0');if(me)me.textContent=String(m).padStart(2,'0');if(se)se.textContent=String(s).padStart(2,'0');}tick();setInterval(tick,1000);})();
+    </script>
+</body>
+</html>

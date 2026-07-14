@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Give a Best</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .careers-hero {
+            padding: 160px 40px 100px;
+            text-align: center;
+            background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .careers-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(102,126,234,0.25) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 50%, rgba(118,75,162,0.2) 0%, transparent 60%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(-5%,3%) scale(1.05); }
+        }
+        .careers-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .careers-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 20px; border-radius: 50px; font-size: 13px; font-weight: 600;
+            color: rgba(255,255,255,0.85); margin-bottom: 32px;
+            backdrop-filter: blur(10px); letter-spacing: 1px; text-transform: uppercase;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .careers-hero h1 {
+            font-size: 60px; font-weight: 900; line-height: 1.1;
+            margin-bottom: 24px; color: #fff;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .careers-hero h1 span {
+            background: linear-gradient(135deg, #667eea 0%, #a78bfa 40%, #f472b6 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .careers-hero p {
+            font-size: 20px; color: rgba(255,255,255,0.7); max-width: 620px;
+            margin: 0 auto; line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        .careers-hero-orbs { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; }
+        .careers-hero-orbs .orb {
+            position: absolute; border-radius: 50%; filter: blur(80px);
+            animation: orbFloat 10s ease-in-out infinite alternate;
+        }
+        .careers-hero-orbs .orb:nth-child(1) { width: 400px; height: 400px; background: rgba(102,126,234,0.3); top: -100px; right: -100px; }
+        .careers-hero-orbs .orb:nth-child(2) { width: 300px; height: 300px; background: rgba(118,75,162,0.25); bottom: -80px; left: -80px; animation-delay: -3s; }
+        .careers-hero-orbs .orb:nth-child(3) { width: 200px; height: 200px; background: rgba(244,114,182,0.2); top: 50%; left: 50%; animation-delay: -6s; }
+        @keyframes orbFloat {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(30px,-30px) scale(1.1); }
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .culture-section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+        .culture-section .section-header { text-align: center; margin-bottom: 60px; }
+        .culture-section .section-header h2 { font-size: 42px; font-weight: 900; color: #1a202c; margin-bottom: 12px; }
+        .culture-section .section-header h2 span { background: linear-gradient(135deg,#667eea,#764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .culture-section .section-header p { font-size: 18px; color: #718096; max-width: 550px; margin: 0 auto; }
+        .culture-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; }
+        .culture-card {
+            background: #fff; border-radius: 20px; padding: 40px 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06); border: 1px solid #f0f0f5;
+            transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+            position: relative; overflow: hidden; text-align: center;
+        }
+        .culture-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            transform: scaleX(0); transition: transform 0.4s ease;
+        }
+        .culture-card:hover::before { transform: scaleX(1); }
+        .culture-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(102,126,234,0.15); }
+        .culture-icon {
+            width: 72px; height: 72px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; margin: 0 auto 24px;
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+        }
+        .culture-card:nth-child(2) .culture-icon { background: linear-gradient(135deg, #fdf2f8, #fce7f3); }
+        .culture-card:nth-child(3) .culture-icon { background: linear-gradient(135deg, #f0fdf4, #dcfce7); }
+        .culture-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; color: #1a202c; }
+        .culture-card p { font-size: 15px; color: #718096; line-height: 1.8; }
+
+        .positions-section { padding: 100px 40px; background: linear-gradient(180deg, #f7f8ff 0%, #f0f2f5 100%); }
+        .positions-section .section-header { text-align: center; margin-bottom: 60px; }
+        .positions-section .section-header h2 { font-size: 42px; font-weight: 900; color: #1a202c; margin-bottom: 12px; }
+        .positions-section .section-header h2 span { background: linear-gradient(135deg,#667eea,#764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .positions-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .position-card {
+            background: #fff; border-radius: 20px; padding: 36px 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #f0f0f5;
+            transition: all 0.3s;
+        }
+        .position-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(102,126,234,0.12); }
+        .position-tags { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .position-dept {
+            font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+            color: #667eea; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .position-location {
+            font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px;
+            background: rgba(16,185,129,0.1); color: #059669;
+        }
+        .position-card h3 { font-size: 20px; font-weight: 800; color: #1a202c; margin-bottom: 10px; }
+        .position-card p { font-size: 15px; color: #718096; line-height: 1.7; margin-bottom: 24px; }
+        .btn-apply {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; background: linear-gradient(135deg,#667eea,#764ba2);
+            color: #fff; font-size: 14px; font-weight: 700; border: none; border-radius: 10px;
+            cursor: pointer; text-decoration: none; transition: all 0.3s;
+        }
+        .btn-apply:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(102,126,234,0.3); }
+
+        .benefits-section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+        .benefits-section .section-header { text-align: center; margin-bottom: 60px; }
+        .benefits-section .section-header h2 { font-size: 42px; font-weight: 900; color: #1a202c; margin-bottom: 12px; }
+        .benefits-section .section-header h2 span { background: linear-gradient(135deg,#667eea,#764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+        .benefit-card {
+            background: #fff; border-radius: 20px; padding: 36px 28px; text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #f0f0f5;
+            transition: all 0.3s;
+        }
+        .benefit-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(102,126,234,0.12); }
+        .benefit-icon {
+            width: 56px; height: 56px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin: 0 auto 20px;
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: #667eea;
+        }
+        .benefit-card:nth-child(2) .benefit-icon { background: linear-gradient(135deg, #fdf2f8, #fce7f3); }
+        .benefit-card:nth-child(3) .benefit-icon { background: linear-gradient(135deg, #f0fdf4, #dcfce7); }
+        .benefit-card:nth-child(4) .benefit-icon { background: linear-gradient(135deg, #fff7ed, #ffedd5); }
+        .benefit-card:nth-child(5) .benefit-icon { background: linear-gradient(135deg, #f0f9ff, #e0f2fe); }
+        .benefit-card:nth-child(6) .benefit-icon { background: linear-gradient(135deg, #faf5ff, #f3e8ff); }
+        .benefit-card h4 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1a202c; }
+        .benefit-card p { font-size: 14px; color: #718096; line-height: 1.7; }
+
+        .careers-cta {
+            padding: 100px 40px; background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .careers-cta::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: ctaPulse 6s ease-in-out infinite alternate;
+        }
+        @keyframes ctaPulse { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.1); opacity: 0.8; } }
+        .careers-cta-content { position: relative; z-index: 1; }
+        .careers-cta h2 { font-size: 44px; font-weight: 900; color: #fff; margin-bottom: 16px; }
+        .careers-cta p { font-size: 18px; color: rgba(255,255,255,0.85); margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .careers-cta .btn-cta-white {
+            display: inline-flex; align-items: center; padding: 16px 40px;
+            background: #fff; color: #667eea; font-size: 16px; font-weight: 700;
+            border: none; border-radius: 12px; cursor: pointer; transition: all 0.3s;
+            text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .careers-cta .btn-cta-white:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.25); color: #5a67d8; }
+
+        @media (max-width: 768px) {
+            .careers-hero h1 { font-size: 36px; }
+            .culture-grid, .benefits-grid { grid-template-columns: 1fr; }
+            .positions-grid { grid-template-columns: 1fr; }
+            .careers-cta h2 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:300;">
+<span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+<span style="color:white;font-size:14px;font-weight:600;">🔥 MEGA SALE: Up to 100% OFF All Plans!</span>
+<div style="display:flex;gap:4px;align-items:center;">
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Days</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Hrs</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Min</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Sec</div></div>
+</div>
+<a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">View Plans →</a>
+</div>
+
+    <nav class="landing-nav">
+        <a href="/" class="logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best"></a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="careers-hero">
+        <div class="careers-hero-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+        <div class="careers-hero-content">
+            <div class="careers-hero-badge">We're Hiring</div>
+            <h1>Join Our <span>Team</span></h1>
+            <p>Help us build the future of AI-powered review management</p>
+        </div>
+    </section>
+
+    <section class="culture-section">
+        <div class="section-header">
+            <h2>Why Work <span>With Us</span></h2>
+            <p>We believe in creating an environment where everyone can thrive and do their best work.</p>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-card">
+                <div class="culture-icon">💡</div>
+                <h3>Innovation</h3>
+                <p>Work on cutting-edge AI technology that's transforming how businesses manage their online reputation. Push boundaries daily.</p>
+            </div>
+            <div class="culture-card">
+                <div class="culture-icon">🌍</div>
+                <h3>Impact</h3>
+                <p>Your work directly helps thousands of businesses build trust with their customers and grow their revenue through better reviews.</p>
+            </div>
+            <div class="culture-card">
+                <div class="culture-icon">📈</div>
+                <h3>Growth</h3>
+                <p>We invest in our people with mentorship, learning opportunities, and clear career progression paths for every team member.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="positions-section">
+        <div class="section-header">
+            <h2>Open <span>Positions</span></h2>
+            <p>Find your next role and help us shape the future of review management.</p>
+        </div>
+        <div class="positions-grid">
+            <div class="position-card">
+                <div class="position-tags">
+                    <span class="position-dept">Engineering</span>
+                    <span class="position-location">Remote</span>
+                </div>
+                <h3>Senior AI Engineer</h3>
+                <p>Design and implement machine learning models for natural language processing, sentiment analysis, and automated review response generation at scale.</p>
+                <a href="/contact" class="btn-apply">Apply Now →</a>
+            </div>
+            <div class="position-card">
+                <div class="position-tags">
+                    <span class="position-dept">Engineering</span>
+                    <span class="position-location">Remote</span>
+                </div>
+                <h3>Frontend Developer</h3>
+                <p>Build beautiful, performant user interfaces using modern web technologies. Help create seamless experiences for businesses managing their reviews.</p>
+                <a href="/contact" class="btn-apply">Apply Now →</a>
+            </div>
+            <div class="position-card">
+                <div class="position-tags">
+                    <span class="position-dept">Design</span>
+                    <span class="position-location">San Francisco</span>
+                </div>
+                <h3>Product Designer</h3>
+                <p>Craft intuitive, visually stunning product experiences that make AI-powered review management feel effortless for businesses of all sizes.</p>
+                <a href="/contact" class="btn-apply">Apply Now →</a>
+            </div>
+            <div class="position-card">
+                <div class="position-tags">
+                    <span class="position-dept">Marketing</span>
+                    <span class="position-location">San Francisco</span>
+                </div>
+                <h3>Growth Marketing Manager</h3>
+                <p>Drive user acquisition and retention strategies. Build campaigns that help businesses discover the power of AI-driven review management.</p>
+                <a href="/contact" class="btn-apply">Apply Now →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section">
+        <div class="section-header">
+            <h2>Perks & <span>Benefits</span></h2>
+            <p>We take care of our team so they can focus on building amazing things.</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🏥</div>
+                <h4>Health Insurance</h4>
+                <p>Comprehensive health, dental, and vision insurance for you and your family, fully covered.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🏠</div>
+                <h4>Remote Work</h4>
+                <p>Work from anywhere in the world. We provide the flexibility to work where you're most productive.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📚</div>
+                <h4>Learning Budget</h4>
+                <p>$2,000 annual learning budget for courses, conferences, books, and professional development.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📈</div>
+                <h4>Equity</h4>
+                <p>Stock options so you share in our success. Every team member is an owner at Give a Best.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌴</div>
+                <h4>Generous PTO</h4>
+                <p>Unlimited paid time off plus company-wide recharge weeks to ensure you stay refreshed and motivated.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎉</div>
+                <h4>Team Events</h4>
+                <p>Regular team retreats, social events, and celebrations to build strong connections across the team.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="careers-cta">
+        <div class="careers-cta-content">
+            <h2>Don't See Your Role?</h2>
+            <p>We're always looking for talented people. Send us your resume and we'll keep you in mind for future openings.</p>
+            <a href="/contact" class="btn-cta-white">Get in Touch</a>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Give a Best</h3>
+                <p>AI-powered review management that helps businesses turn customer feedback into growth opportunities.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/features">Features</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/register">Get Started</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/about">About</a>
+                <a href="/blog">Blog</a>
+                <a href="/help">Help Center</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="/terms">Terms</a>
+                <a href="/privacy">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Give a Best. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+(function(){var key='gab_sale_end';var end=localStorage.getItem(key);if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}function tick(){var diff=new Date(end)-new Date();if(diff<=0)return;var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');if(de)de.textContent=String(d).padStart(2,'0');if(he)he.textContent=String(h).padStart(2,'0');if(me)me.textContent=String(m).padStart(2,'0');if(se)se.textContent=String(s).padStart(2,'0');}tick();setInterval(tick,1000);})();
+    </script>
+</body>
+</html>

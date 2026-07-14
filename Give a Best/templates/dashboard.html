@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give a Best - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .analytics-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .analytics-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+        .bar-label {
+            width: 50px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .bar-track {
+            flex: 1;
+            height: 20px;
+            background: var(--bg);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        .bar-fill.star-5 { background: #48bb78; }
+        .bar-fill.star-4 { background: #68d391; }
+        .bar-fill.star-3 { background: #ed8936; }
+        .bar-fill.star-2 { background: #fc8181; }
+        .bar-fill.star-1 { background: #f56565; }
+        .bar-count {
+            width: 30px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .sentiment-dots {
+            display: flex;
+            gap: 20px;
+        }
+        .sentiment-item {
+            text-align: center;
+            flex: 1;
+        }
+        .sentiment-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0 auto 6px;
+            color: white;
+        }
+        .sentiment-dot.pos { background: #48bb78; }
+        .sentiment-dot.neu { background: #a0aec0; }
+        .sentiment-dot.neg { background: #fc8181; }
+        .sentiment-label { font-size: 12px; color: var(--text-secondary); }
+        .sentiment-count { font-size: 18px; font-weight: 800; }
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-bar input, .filter-bar select {
+            padding: 8px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .filter-bar input:focus, .filter-bar select:focus {
+            border-color: var(--priority);
+        }
+        .filter-bar input { flex: 1; min-width: 200px; }
+        .filter-bar select { min-width: 130px; }
+        .priority-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .priority-high { background: #fed7d7; color: #c53030; }
+        .priority-medium { background: #fefcbf; color: #975a16; }
+        .priority-low { background: #c6f6d5; color: #276749; }
+        .tag-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(102,126,234,0.1);
+            color: var(--primary);
+            margin-left: 6px;
+        }
+        .bulk-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+        .bulk-actions .count {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .sentiment-inline {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+        .sentiment-inline.pos { background: #48bb78; }
+        .sentiment-inline.neu { background: #a0aec0; }
+        .sentiment-inline.neg { background: #fc8181; }
+        @media (max-width: 900px) {
+            .analytics-grid { grid-template-columns: 1fr; }
+        }
+        .welcome-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: var(--radius);
+            padding: 24px 32px;
+            margin-bottom: 24px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+            animation: welcomeShimmer 6s ease-in-out infinite;
+        }
+        @keyframes welcomeShimmer {
+            0%, 100% { transform: translateX(-30%) translateY(-30%); }
+            50% { transform: translateX(30%) translateY(30%); }
+        }
+        .welcome-banner h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            position: relative;
+            z-index: 1;
+        }
+        .welcome-banner p {
+            font-size: 14px;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+        .stat-card { animation: statFadeIn 0.6s ease both; }
+        .stat-card:nth-child(1) { animation-delay: 0.05s; }
+        .stat-card:nth-child(2) { animation-delay: 0.1s; }
+        .stat-card:nth-child(3) { animation-delay: 0.15s; }
+        .stat-card:nth-child(4) { animation-delay: 0.2s; }
+        .stat-card:nth-child(5) { animation-delay: 0.25s; }
+        .stat-card:nth-child(6) { animation-delay: 0.3s; }
+        @keyframes statFadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Discount Banner -->
+    <div class="discount-banner" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;z-index:201;">
+        <span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+        <span style="color:white;font-size:14px;font-weight:600;">
+            <span style="margin-right:4px;">🔥</span> MEGA SALE: Up to 100% OFF All Plans — Limited Time Only!
+        </span>
+        <div style="display:flex;gap:6px;align-items:center;">
+            <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;">
+                <div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div>
+                <div style="font-size:8px;text-transform:uppercase;opacity:0.8;">Days</div>
+            </div>
+            <div style="color:white;font-weight:700;">:</div>
+            <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;">
+                <div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div>
+                <div style="font-size:8px;text-transform:uppercase;opacity:0.8;">Hrs</div>
+            </div>
+            <div style="color:white;font-weight:700;">:</div>
+            <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;">
+                <div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div>
+                <div style="font-size:8px;text-transform:uppercase;opacity:0.8;">Min</div>
+            </div>
+            <div style="color:white;font-weight:700;">:</div>
+            <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;">
+                <div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div>
+                <div style="font-size:8px;text-transform:uppercase;opacity:0.8;">Sec</div>
+            </div>
+        </div>
+        <a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">View Plans →</a>
+    </div>
+    <div class="app-layout">
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best">
+                <p>Review Management</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="/dashboard" class="nav-item active"><span>📊</span> Dashboard</a>
+                <a href="/manage" class="nav-item"><span>🏢</span> Manage</a>
+                <a href="/integrations" class="nav-item"><span>🔗</span> Integrations</a>
+                <a href="/analytics" class="nav-item"><span>📈</span> Analytics</a>
+                <a href="/settings" class="nav-item"><span>⚙️</span> Settings</a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">{{ user.email[0].upper() }}</div>
+                    <div class="user-details">
+                        <div class="name">{{ user.email }}</div>
+                        <div class="tier">{{ user.subscription_tier }} Plan</div>
+                    </div>
+                </div>
+                <a href="/logout" class="nav-item" style="margin-top:12px; color:#e53e3e;"><span>🚪</span> Sign Out</a>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <div style="display:flex; gap:10px;">
+                    <a href="/api/reviews/export" class="btn btn-secondary btn-sm" style="text-decoration:none;">📥 Export CSV</a>
+                    <button class="btn btn-primary" onclick="fetchNewReviews()" id="fetchBtn">🔄 Fetch Reviews</button>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="welcome-banner">
+                <h2>Welcome back, {{ user.email.split('@')[0] }}!</h2>
+                <p>Here's what's happening with your reviews today.</p>
+            </div>
+
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="icon">🔗</div>
+                    <div class="label">Connected Channels</div>
+                    <div class="value" id="statChannels">{{ channels|length }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">📝</div>
+                    <div class="label">Total Reviews</div>
+                    <div class="value" id="statReviews">{{ reviews|length }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🤖</div>
+                    <div class="label">AI Responses</div>
+                    <div class="value" id="statResponses">{{ reviews|selectattr('is_responded')|list|length }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">⭐</div>
+                    <div class="label">Avg Rating</div>
+                    <div class="value" id="statRating">
+                        {% if reviews %}{{ "%.1f"|format(reviews|map(attribute='rating')|sum / reviews|length) }}{% else %}0.0{% endif %}
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">📈</div>
+                    <div class="label">Response Rate</div>
+                    <div class="value" id="statRate">
+                        {% if reviews %}{{ "%.0f"|format(reviews|selectattr('is_responded')|list|length / reviews|length * 100) }}%{% else %}0%{% endif %}
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🚨</div>
+                    <div class="label">Needs Attention</div>
+                    <div class="value" id="statUrgent" style="-webkit-text-fill-color:#e53e3e;">
+                        {{ reviews|rejectattr('is_responded')|selectattr('rating', 'le', 2)|list|length }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h4>Rating Distribution</h4>
+                    <div class="bar-chart" id="ratingChart"></div>
+                </div>
+                <div class="analytics-card">
+                    <h4>Sentiment Analysis</h4>
+                    <div class="sentiment-dots" id="sentimentChart">
+                        <div class="sentiment-item">
+                            <div class="sentiment-dot pos">😊</div>
+                            <div class="sentiment-count" id="sentPos">0</div>
+                            <div class="sentiment-label">Positive</div>
+                        </div>
+                        <div class="sentiment-item">
+                            <div class="sentiment-dot neu">😐</div>
+                            <div class="sentiment-count" id="sentNeu">0</div>
+                            <div class="sentiment-label">Neutral</div>
+                        </div>
+                        <div class="sentiment-item">
+                            <div class="sentiment-dot neg">😠</div>
+                            <div class="sentiment-count" id="sentNeg">0</div>
+                            <div class="sentiment-label">Negative</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h4>Platform Breakdown</h4>
+                    <div id="platformChart" style="display:flex; flex-direction:column; gap:10px;"></div>
+                </div>
+            </div>
+
+            <div class="reviews-section" id="reviewsSection">
+                <h2 style="font-size:20px; font-weight:700; margin-bottom:16px;">Reviews</h2>
+
+                <div class="filter-bar">
+                    <input type="text" id="searchInput" placeholder="🔍 Search reviews..." oninput="filterReviews()">
+                    <select id="filterRating" onchange="filterReviews()">
+                        <option value="">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                    <select id="filterPlatform" onchange="filterReviews()">
+                        <option value="">All Platforms</option>
+                        <option value="Google">Google</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Yelp">Yelp</option>
+                    </select>
+                    <select id="filterStatus" onchange="filterReviews()">
+                        <option value="">All Status</option>
+                        <option value="unanswered">Unanswered</option>
+                        <option value="answered">Answered</option>
+                    </select>
+                    <select id="filterSentiment" onchange="filterReviews()">
+                        <option value="">All Sentiment</option>
+                        <option value="positive">Positive</option>
+                        <option value="neutral">Neutral</option>
+                        <option value="negative">Negative</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm" id="syncBtn" onclick="syncReviews()" style="white-space:nowrap;">
+                        🔄 Sync Reviews
+                    </button>
+                    <button class="btn btn-primary btn-sm" onclick="openAddReviewModal()" style="white-space:nowrap;background:linear-gradient(135deg,#667eea,#764ba2);">
+                        ➕ Add Review
+                    </button>
+                </div>
+
+                <div class="bulk-actions" id="bulkActions" style="display:none;">
+                    <span class="count"><span id="selectedCount">0</span> selected</span>
+                    <button class="btn btn-primary btn-sm" onclick="bulkGenerate()">🤖 Generate AI for Selected</button>
+                </div>
+
+                <div id="reviewsList">
+                {% if reviews %}
+                    {% for review in reviews %}
+                    <div class="review-card rating-{{ review.rating }}" id="review-{{ review.review_id }}"
+                         data-rating="{{ review.rating }}" data-platform="{{ review.platform_name }}"
+                         data-responded="{{ 'yes' if review.is_responded else 'no' }}"
+                         data-sentiment="{{ review.sentiment or 'neutral' }}"
+                         data-text="{{ (review.review_text or '')|lower }} {{ (review.reviewer_name or '')|lower }}">
+                        <div class="review-header">
+                            <div class="review-meta">
+                                <span class="platform-badge {{ review.platform_name|lower }}">{{ review.platform_name }}</span>
+                                <span class="stars">{{ '★' * review.rating }}{{ '☆' * (5 - review.rating) }}</span>
+                                <span class="reviewer-name">{{ review.reviewer_name or 'Anonymous' }}</span>
+                                {% if review.sentiment %}
+                                <span class="sentiment-inline {{ 'pos' if review.sentiment == 'positive' else ('neg' if review.sentiment == 'negative' else 'neu') }}"></span>
+                                {% endif %}
+                                {% if review.tag and review.tag != 'General' %}
+                                <span class="tag-badge">{{ review.tag }}</span>
+                                {% endif %}
+                                {% if review.priority_score and review.priority_score >= 50 %}
+                                <span class="priority-badge priority-high">Urgent</span>
+                                {% elif review.priority_score and review.priority_score >= 25 %}
+                                <span class="priority-badge priority-medium">Medium</span>
+                                {% endif %}
+                            </div>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <input type="checkbox" class="review-checkbox" data-id="{{ review.review_id }}" onchange="updateBulkActions()" style="cursor:pointer;">
+                                <span class="review-date">{{ review.review_date.strftime('%b %d, %Y') if review.review_date else (review.created_at.strftime('%b %d, %Y') if review.created_at else 'N/A') }}</span>
+                            </div>
+                        </div>
+                        <div class="review-text">{{ review.review_text }}</div>
+                        <div class="review-actions">
+                            <button class="btn btn-primary btn-sm" onclick="generateResponse({{ review.review_id }}, '{{ review.platform_name }}', {{ review.rating }})" id="genBtn-{{ review.review_id }}">
+                                🤖 {{ 'Regenerate' if review.ai_response else 'Generate AI Response' }}
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteReview({{ review.review_id }})" style="font-size:12px;">🗑️ Delete</button>
+                            <select class="btn btn-sm btn-secondary" style="padding:6px 10px; font-size:12px;" onchange="tagReview({{ review.review_id }}, this.value)">
+                                <option value="" disabled selected>Tag...</option>
+                                <option value="Service">Service</option>
+                                <option value="Quality">Quality</option>
+                                <option value="Price">Price</option>
+                                <option value="Cleanliness">Cleanliness</option>
+                                <option value="Delivery">Delivery</option>
+                                <option value="Ambiance">Ambiance</option>
+                                <option value="Complaint">Complaint</option>
+                                <option value="Praise">Praise</option>
+                                <option value="General">General</option>
+                            </select>
+                        </div>
+                        <div class="ai-response-box" id="response-{{ review.review_id }}" style="{{ '' if review.ai_response else 'display:none;' }}">
+                            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                                <h4 style="margin:0;">🤖 AI Response ({{ review.platform_name }})</h4>
+                                <div style="display:flex;gap:6px;">
+                                    <button class="btn btn-sm btn-secondary" id="editToggle-{{ review.review_id }}" onclick="toggleEditResponse({{ review.review_id }})">✏️ Edit</button>
+                                    <button class="btn btn-sm btn-primary" onclick="copyResponse({{ review.review_id }})">📋 Copy</button>
+                                </div>
+                            </div>
+                            <div id="aiText-{{ review.review_id }}" style="font-size:14px;line-height:1.7;color:var(--text);">{{ review.ai_response }}</div>
+                            <textarea id="aiEdit-{{ review.review_id }}" style="display:none;width:100%;min-height:80px;padding:10px;border:2px solid #667eea;border-radius:8px;font-size:14px;font-family:inherit;background:var(--bg);color:var(--text);resize:vertical;margin-top:8px;">{{ review.ai_response }}</textarea>
+                            <div id="aiEditActions-{{ review.review_id }}" style="display:none;margin-top:10px;display:none;gap:8px;">
+                                <button class="btn btn-sm btn-primary" onclick="saveEditResponse({{ review.review_id }})">💾 Save Changes</button>
+                                <button class="btn btn-sm btn-secondary" onclick="cancelEditResponse({{ review.review_id }})">✕ Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <div class="icon">📝</div>
+                        <h3>No Reviews Yet</h3>
+                        <p>Add reviews manually or connect your accounts in Integrations to start receiving AI-powered review responses.</p>
+                        <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
+                            <button class="btn btn-primary" onclick="openAddReviewModal()" style="display:inline-flex;">➕ Add Review</button>
+                            <a href="/integrations" class="btn btn-secondary" style="display:inline-flex;">🔗 Connect Platforms</a>
+                        </div>
+                    </div>
+                {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script>
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.getElementById('toastContainer').appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        function toggleResponse(reviewId) {
+            const el = document.getElementById(`response-${reviewId}`);
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function copyResponse(reviewId) {
+            const el = document.getElementById(`aiText-${reviewId}`);
+            if (el) {
+                navigator.clipboard.writeText(el.textContent);
+                showToast('Response copied to clipboard!', 'success');
+            }
+        }
+
+        function toggleEditResponse(reviewId) {
+            const textEl = document.getElementById(`aiText-${reviewId}`);
+            const editEl = document.getElementById(`aiEdit-${reviewId}`);
+            const actionsEl = document.getElementById(`aiEditActions-${reviewId}`);
+            const toggleBtn = document.getElementById(`editToggle-${reviewId}`);
+            if (textEl.style.display === 'none') {
+                textEl.style.display = '';
+                editEl.style.display = 'none';
+                actionsEl.style.display = 'none';
+                toggleBtn.textContent = '✏️ Edit';
+            } else {
+                textEl.style.display = 'none';
+                editEl.style.display = 'block';
+                actionsEl.style.display = 'flex';
+                toggleBtn.textContent = '👁️ Cancel';
+                editEl.focus();
+            }
+        }
+
+        async function saveEditResponse(reviewId) {
+            const editEl = document.getElementById(`aiEdit-${reviewId}`);
+            const text = editEl.value.trim();
+            if (!text) { showToast('Response cannot be empty', 'error'); return; }
+            try {
+                const res = await fetch(`/api/reviews/${reviewId}/edit-response`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ai_response: text })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById(`aiText-${reviewId}`).textContent = text;
+                    toggleEditResponse(reviewId);
+                    showToast('Response saved!', 'success');
+                } else {
+                    showToast(data.message || 'Failed to save', 'error');
+                }
+            } catch(e) { showToast('Network error', 'error'); }
+        }
+
+        function cancelEditResponse(reviewId) {
+            const textEl = document.getElementById(`aiText-${reviewId}`);
+            const editEl = document.getElementById(`aiEdit-${reviewId}`);
+            editEl.value = textEl.textContent;
+            toggleEditResponse(reviewId);
+        }
+
+        async function deleteReview(reviewId) {
+            if (!confirm('Delete this review?')) return;
+            try {
+                const res = await fetch(`/api/reviews/${reviewId}/delete`, { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById(`review-${reviewId}`).remove();
+                    showToast('Review deleted', 'success');
+                } else {
+                    showToast(data.message || 'Failed', 'error');
+                }
+            } catch(e) { showToast('Network error', 'error'); }
+        }
+
+        async function generateResponse(reviewId, platform, rating) {
+            const btn = document.getElementById(`genBtn-${reviewId}`);
+            const reviewCard = document.getElementById(`review-${reviewId}`);
+            const reviewText = reviewCard.querySelector('.review-text').textContent;
+            btn.innerHTML = '<span class="spinner"></span> Generating...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/generate-response', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ review_text: reviewText, rating: rating, platform: platform, review_id: reviewId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    let box = document.getElementById(`response-${reviewId}`);
+                    let textEl = document.getElementById(`aiText-${reviewId}`);
+                    if (textEl) {
+                        textEl.textContent = data.response;
+                        box.style.display = 'block';
+                    } else {
+                        reviewCard.insertAdjacentHTML('beforeend', `
+                            <div class="ai-response-box" id="response-${reviewId}">
+                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                                    <h4 style="margin:0;">🤖 AI Response (${platform})</h4>
+                                    <div style="display:flex;gap:6px;">
+                                        <button class="btn btn-sm btn-secondary" id="editToggle-${reviewId}" onclick="toggleEditResponse(${reviewId})">✏️ Edit</button>
+                                        <button class="btn btn-sm btn-primary" onclick="copyResponse(${reviewId})">📋 Copy</button>
+                                    </div>
+                                </div>
+                                <div id="aiText-${reviewId}" style="font-size:14px;line-height:1.7;">${data.response}</div>
+                                <textarea id="aiEdit-${reviewId}" style="display:none;width:100%;min-height:80px;padding:10px;border:2px solid #667eea;border-radius:8px;font-size:14px;font-family:inherit;background:var(--bg);color:var(--text);resize:vertical;margin-top:8px;">${data.response}</textarea>
+                                <div id="aiEditActions-${reviewId}" style="display:none;margin-top:10px;gap:8px;">
+                                    <button class="btn btn-sm btn-primary" onclick="saveEditResponse(${reviewId})">💾 Save Changes</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="cancelEditResponse(${reviewId})">✕ Cancel</button>
+                                </div>
+                            </div>
+                        `);
+                    }
+                    showToast('AI response generated!', 'success');
+                } else {
+                    showToast(data.message || 'Failed', 'error');
+                }
+            } catch (err) {
+                showToast('Network error', 'error');
+            }
+            btn.innerHTML = '🤖 Regenerate';
+            btn.disabled = false;
+        }
+
+        async function fetchNewReviews() {
+            const btn = document.getElementById('fetchBtn');
+            btn.innerHTML = '<span class="spinner"></span> Fetching...';
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/fetch-reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(`Fetched ${data.count} new review(s)!`, 'success');
+                    if (data.count > 0) setTimeout(() => location.reload(), 1500);
+                } else {
+                    showToast(data.message || 'Failed', 'error');
+                }
+            } catch (err) { showToast('Network error', 'error'); }
+            btn.innerHTML = '🔄 Fetch Reviews';
+            btn.disabled = false;
+        }
+
+        async function syncReviews() {
+            const btn = document.getElementById('syncBtn');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner"></span> Syncing...';
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/sync-reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+                const data = await res.json();
+                if (data.success) {
+                    let msg = `Synced ${data.synced} new review(s) from ${data.channels_checked} channel(s).`;
+                    if (data.errors && data.errors.length) msg += ' Errors: ' + data.errors.join('; ');
+                    showToast(msg, data.synced > 0 ? 'success' : 'info');
+                    if (data.synced > 0) setTimeout(() => location.reload(), 1500);
+                } else {
+                    showToast(data.message || 'Sync failed', 'error');
+                }
+            } catch (err) { showToast('Network error during sync', 'error'); }
+            btn.innerHTML = orig;
+            btn.disabled = false;
+        }
+
+        async function tagReview(reviewId, tag) {
+            try {
+                await fetch('/api/reviews/tag', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ review_id: reviewId, tag: tag })
+                });
+                showToast('Tag updated!', 'success');
+                const card = document.getElementById(`review-${reviewId}`);
+                const meta = card.querySelector('.review-meta');
+                const existing = meta.querySelector('.tag-badge');
+                if (existing) existing.textContent = tag;
+                else meta.insertAdjacentHTML('beforeend', `<span class="tag-badge">${tag}</span>`);
+            } catch (err) { showToast('Failed to tag', 'error'); }
+        }
+
+        function filterReviews() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const rating = document.getElementById('filterRating').value;
+            const platform = document.getElementById('filterPlatform').value;
+            const status = document.getElementById('filterStatus').value;
+            const sentiment = document.getElementById('filterSentiment').value;
+
+            document.querySelectorAll('.review-card').forEach(card => {
+                const matchSearch = !search || card.dataset.text.includes(search);
+                const matchRating = !rating || card.dataset.rating === rating;
+                const matchPlatform = !platform || card.dataset.platform === platform;
+                const matchStatus = !status || (status === 'answered' ? card.dataset.responded === 'yes' : card.dataset.responded === 'no');
+                const matchSentiment = !sentiment || card.dataset.sentiment === sentiment;
+                card.style.display = (matchSearch && matchRating && matchPlatform && matchStatus && matchSentiment) ? '' : 'none';
+            });
+        }
+
+        function updateBulkActions() {
+            const checked = document.querySelectorAll('.review-checkbox:checked').length;
+            document.getElementById('bulkActions').style.display = checked > 0 ? 'flex' : 'none';
+            document.getElementById('selectedCount').textContent = checked;
+        }
+
+        async function bulkGenerate() {
+            const ids = [...document.querySelectorAll('.review-checkbox:checked')].map(cb => parseInt(cb.dataset.id));
+            if (ids.length === 0) return;
+            showToast('Generating responses for ' + ids.length + ' reviews...', 'info');
+            try {
+                const res = await fetch('/api/reviews/bulk-generate', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(`Generated ${data.count} AI responses!`, 'success');
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    showToast('Failed', 'error');
+                }
+            } catch (err) { showToast('Network error', 'error'); }
+        }
+
+        async function loadAnalytics() {
+            try {
+                const res = await fetch('/api/stats');
+                const data = await res.json();
+                if (!data.success) return;
+                const s = data.stats;
+
+                document.getElementById('statChannels').textContent = s.connected_channels;
+                document.getElementById('statReviews').textContent = s.total_reviews;
+                document.getElementById('statResponses').textContent = s.responses_generated;
+                document.getElementById('statRate').textContent = s.response_rate + '%';
+
+                const rd = s.rating_distribution || {};
+                const maxCount = Math.max(...Object.values(rd), 1);
+                let chartHtml = '';
+                for (let i = 5; i >= 1; i--) {
+                    const count = rd[String(i)] || 0;
+                    const pct = (count / maxCount) * 100;
+                    chartHtml += `<div class="bar-row"><span class="bar-label">${i} ★</span><div class="bar-track"><div class="bar-fill star-${i}" style="width:${pct}%"></div></div><span class="bar-count">${count}</span></div>`;
+                }
+                document.getElementById('ratingChart').innerHTML = chartHtml;
+
+                const sd = s.sentiment_distribution || {};
+                document.getElementById('sentPos').textContent = sd.positive || 0;
+                document.getElementById('sentNeu').textContent = sd.neutral || 0;
+                document.getElementById('sentNeg').textContent = sd.negative || 0;
+
+                const pd = s.platform_distribution || {};
+                let platHtml = '';
+                const colors = { Google: '#34a853', Facebook: '#1877f2', Yelp: '#d32323' };
+                for (const [name, count] of Object.entries(pd)) {
+                    const c = colors[name] || '#667eea';
+                    platHtml += `<div style="display:flex; align-items:center; gap:10px;"><div style="width:12px; height:12px; border-radius:3px; background:${c};"></div><span style="font-size:13px; font-weight:600; flex:1;">${name}</span><span style="font-size:13px; font-weight:700;">${count}</span></div>`;
+                }
+                document.getElementById('platformChart').innerHTML = platHtml || '<p style="font-size:13px; color:var(--text-secondary);">No data yet</p>';
+            } catch (err) {}
+        }
+
+        loadAnalytics();
+    </script>
+
+    <!-- Add Review Modal -->
+    <div id="addReviewModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;">
+        <div style="background:var(--card-bg);border-radius:20px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.4);border:1px solid var(--border);position:relative;">
+            <button onclick="closeAddReviewModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-secondary);font-size:24px;cursor:pointer;">&times;</button>
+            <h2 style="font-size:20px;font-weight:700;margin-bottom:4px;">Add Review Manually</h2>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px;">Paste a review and get an AI-generated response instantly.</p>
+
+            <div style="margin-bottom:16px;">
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Reviewer Name</label>
+                <input type="text" id="addReviewerName" placeholder="e.g. John Smith" style="width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg);color:var(--text);outline:none;">
+            </div>
+
+            <div style="margin-bottom:16px;">
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Platform</label>
+                <select id="addPlatform" style="width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg);color:var(--text);outline:none;">
+                    <option value="Google">Google</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="Yelp">Yelp</option>
+                    <option value="TripAdvisor">TripAdvisor</option>
+                    <option value="Manual">Other / Manual</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom:16px;">
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Rating</label>
+                <div id="addRatingStars" style="display:flex;gap:6px;font-size:28px;cursor:pointer;">
+                    <span onclick="setAddRating(1)" style="color:#e2e8f0;">★</span>
+                    <span onclick="setAddRating(2)" style="color:#e2e8f0;">★</span>
+                    <span onclick="setAddRating(3)" style="color:#e2e8f0;">★</span>
+                    <span onclick="setAddRating(4)" style="color:#e2e8f0;">★</span>
+                    <span onclick="setAddRating(5)" style="color:#e2e8f0;">★</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Review Text</label>
+                <textarea id="addReviewText" rows="4" placeholder="Paste the review here..." style="width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--bg);color:var(--text);outline:none;resize:vertical;"></textarea>
+            </div>
+
+            <div id="addReviewAiPreview" style="display:none;background:var(--bg);border-radius:12px;padding:16px;margin-bottom:20px;border:1px solid var(--border);">
+                <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">AI GENERATED RESPONSE</div>
+                <p id="addReviewAiText" style="font-size:14px;line-height:1.6;"></p>
+            </div>
+
+            <button id="addReviewBtn" onclick="submitAddReview()" class="btn btn-primary" style="width:100%;padding:12px;font-size:15px;">
+                ➕ Add Review & Generate AI Response
+            </button>
+        </div>
+    </div>
+
+    <script>
+    let addRating = 5;
+
+    function openAddReviewModal() {
+        document.getElementById('addReviewModal').style.display = 'flex';
+        document.getElementById('addReviewerName').value = '';
+        document.getElementById('addReviewText').value = '';
+        document.getElementById('addReviewAiPreview').style.display = 'none';
+        setAddRating(5);
+    }
+
+    function closeAddReviewModal() {
+        document.getElementById('addReviewModal').style.display = 'none';
+    }
+
+    function setAddRating(r) {
+        addRating = r;
+        const stars = document.getElementById('addRatingStars').children;
+        for (let i = 0; i < stars.length; i++) {
+            stars[i].style.color = i < r ? '#f6ad55' : '#e2e8f0';
+        }
+    }
+
+    async function submitAddReview() {
+        const name = document.getElementById('addReviewerName').value.trim();
+        const text = document.getElementById('addReviewText').value.trim();
+        const platform = document.getElementById('addPlatform').value;
+        const btn = document.getElementById('addReviewBtn');
+
+        if (!text) { showToast('Please enter review text', 'error'); return; }
+
+        btn.innerHTML = '<span class="spinner"></span> Adding...';
+        btn.disabled = true;
+
+        try {
+            const res = await fetch('/api/reviews/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reviewer_name: name, review_text: text, rating: addRating, platform: platform })
+            });
+            const data = await res.json();
+            if (data.success) {
+                document.getElementById('addReviewAiPreview').style.display = 'block';
+                document.getElementById('addReviewAiText').textContent = data.ai_response || 'No AI response generated.';
+                btn.innerHTML = '✅ Added! Reload to see';
+                setTimeout(() => location.reload(), 1500);
+            } else {
+                showToast(data.message || 'Failed', 'error');
+                btn.innerHTML = '➕ Add Review & Generate AI Response';
+                btn.disabled = false;
+            }
+        } catch(e) {
+            showToast('Network error', 'error');
+            btn.innerHTML = '➕ Add Review & Generate AI Response';
+            btn.disabled = false;
+        }
+    }
+
+    document.getElementById('addReviewModal').addEventListener('click', function(e) {
+        if (e.target === this) closeAddReviewModal();
+    });
+    </script>
+
+    <script>
+    (function(){
+        var key='gab_sale_end';
+        var end=localStorage.getItem(key);
+        if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}
+        function tick(){
+            var diff=new Date(end)-new Date();
+            if(diff<=0)return;
+            var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+            var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');
+            if(de)de.textContent=String(d).padStart(2,'0');
+            if(he)he.textContent=String(h).padStart(2,'0');
+            if(me)me.textContent=String(m).padStart(2,'0');
+            if(se)se.textContent=String(s).padStart(2,'0');
+        }
+        tick();setInterval(tick,1000);
+    })();
+    </script>
+</body>
+</html>

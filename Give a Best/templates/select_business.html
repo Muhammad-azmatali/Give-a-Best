@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give a Best - Select Business Location</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .picker-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: var(--gradient);
+        }
+        .picker-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            animation: slideUp 0.5s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .picker-card h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .picker-card h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .picker-card .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+        .store-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .store-option:hover {
+            border-color: var(--primary);
+            background: rgba(102,126,234,0.05);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+        .store-option .store-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .store-option .store-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+        .store-option .store-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .store-option .store-id {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .store-option .select-btn {
+            padding: 8px 20px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .store-option .select-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .back-link a {
+            font-weight: 600;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="picker-container">
+        <div class="picker-card">
+            <h1>Select <span>Your Business</span></h1>
+            <p class="subtitle">We found multiple Google Business locations. Choose the one you want to connect.</p>
+
+            {% for store in stores %}
+            <form action="/connect/google/save_store" method="POST">
+                <input type="hidden" name="location_id" value="{{ store.location_id }}">
+                <input type="hidden" name="business_name" value="{{ store.business_name }}">
+                <div class="store-option">
+                    <div class="store-info">
+                        <div class="store-icon">G</div>
+                        <div>
+                            <div class="store-name">{{ store.business_name }}</div>
+                            <div class="store-id">{{ store.location_id }}</div>
+                        </div>
+                    </div>
+                    <button type="submit" class="select-btn">Select</button>
+                </div>
+            </form>
+            {% endfor %}
+
+            <div class="back-link">
+                <a href="/settings">Cancel and go back to Settings</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

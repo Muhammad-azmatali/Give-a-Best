@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give a Best - Integrations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:250;">
+    <span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+    <span style="color:white;font-size:14px;font-weight:600;">🔥 MEGA SALE: Up to 100% OFF All Plans!</span>
+    <div style="display:flex;gap:4px;align-items:center;">
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Days</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Hrs</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Min</div></div><span style="color:white;font-weight:700;">:</span>
+    <div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Sec</div></div>
+    </div>
+    <a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">View Plans →</a>
+    </div>
+
+    <div class="app-layout">
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best">
+                <p>Review Management</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="/dashboard" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="/manage" class="nav-item"><span>🏢</span> Manage</a>
+                <a href="/integrations" class="nav-item active"><span>🔗</span> Integrations</a>
+                <a href="/analytics" class="nav-item"><span>📈</span> Analytics</a>
+                <a href="/settings" class="nav-item"><span>⚙️</span> Settings</a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">{{ user.email[0].upper() }}</div>
+                    <div class="user-details">
+                        <div class="name">{{ user.email }}</div>
+                        <div class="tier">{{ user.subscription_tier }} Plan</div>
+                    </div>
+                </div>
+                <a href="/logout" class="nav-item" style="margin-top:12px;color:#e53e3e;"><span>🚪</span> Sign Out</a>
+            </div>
+        </nav>
+        <div class="main-content">
+            <div class="page-header">
+                <h1>🔗 Integrations</h1>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#667eea,#764ba2);border-radius:16px;padding:32px;color:white;margin-bottom:32px;">
+                <h2 style="font-size:24px;font-weight:800;margin-bottom:8px;">Connect Your Platforms</h2>
+                <p style="opacity:0.9;font-size:15px;">Link your review platforms to start monitoring and responding to customer feedback. Or add reviews manually from the Dashboard.</p>
+            </div>
+
+            <div style="background:var(--card-bg);border-radius:12px;padding:20px;box-shadow:var(--shadow);margin-bottom:32px;display:flex;align-items:center;gap:16px;border-left:4px solid #667eea;">
+                <div style="font-size:32px;">💡</div>
+                <div>
+                    <h4 style="font-size:15px;font-weight:700;margin-bottom:4px;">No platform? No problem!</h4>
+                    <p style="font-size:14px;color:var(--text-secondary);">You can <a href="/dashboard" style="color:#667eea;font-weight:600;">add reviews manually</a> from the Dashboard and still get AI-generated responses, sentiment analysis, and full analytics.</p>
+                </div>
+            </div>
+
+            <!-- Platform Cards -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-bottom:40px;">
+                <!-- Google -->
+                <div style="background:var(--card-bg);border-radius:16px;padding:32px;box-shadow:var(--shadow);border-top:4px solid #4285f4;">
+                    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+                        <div style="width:56px;height:56px;background:#e8f0fe;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;">G</div>
+                        <div>
+                            <h3 style="font-size:20px;font-weight:700;">Google Business</h3>
+                            <p style="font-size:13px;color:var(--text-secondary);">Reviews from Google Search & Maps</p>
+                        </div>
+                    </div>
+                    <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;">Connect your Google Business Profile to manage reviews from Google Search and Maps. Respond to customers directly from your dashboard.</p>
+                    <div style="background:#e8f0fe;border-radius:8px;padding:10px 14px;font-size:12px;color:#1a73e8;margin-bottom:16px;">ℹ️ Requires a Google Business Profile with at least one location.</div>
+                    <a href="/connect/google" class="btn btn-primary" style="width:100%;background:linear-gradient(135deg,#4285f4,#34a853);">Connect Google</a>
+                </div>
+
+                <!-- Facebook -->
+                <div style="background:var(--card-bg);border-radius:16px;padding:32px;box-shadow:var(--shadow);border-top:4px solid #1877f2;">
+                    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+                        <div style="width:56px;height:56px;background:#e7f3ff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;">f</div>
+                        <div>
+                            <h3 style="font-size:20px;font-weight:700;">Facebook Pages</h3>
+                            <p style="font-size:13px;color:var(--text-secondary);">Reviews & Recommendations</p>
+                        </div>
+                    </div>
+                    <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;">Connect your Facebook Page to monitor and respond to Facebook reviews and recommendations from your audience.</p>
+                    <div style="background:#e7f3ff;border-radius:8px;padding:10px 14px;font-size:12px;color:#1877f2;margin-bottom:16px;">ℹ️ Facebook API only supports star ratings, not Recommendations. For pages with star ratings enabled.</div>
+                    <a href="/connect/facebook" class="btn btn-primary" style="width:100%;background:linear-gradient(135deg,#1877f2,#0d6efd);">Connect Facebook</a>
+                </div>
+
+                <!-- Yelp -->
+                <div style="background:var(--card-bg);border-radius:16px;padding:32px;box-shadow:var(--shadow);border-top:4px solid #d32323;">
+                    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+                        <div style="width:56px;height:56px;background:#fef2f2;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;">Y</div>
+                        <div>
+                            <h3 style="font-size:20px;font-weight:700;">Yelp Business</h3>
+                            <p style="font-size:13px;color:var(--text-secondary);">Customer Reviews</p>
+                        </div>
+                    </div>
+                    <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;">Connect your Yelp business page to track reviews and respond to customer feedback.</p>
+                    <div style="background:#fef2f2;border-radius:8px;padding:10px 14px;font-size:12px;color:#d32323;margin-bottom:16px;">ℹ️ Auto-fetch requires a Yelp Fusion API key (free at developers.yelp.com). Without it, add reviews manually.</div>
+                    <form onsubmit="return connectYelp(event)">
+                        <input type="url" id="yelpUrl" placeholder="https://www.yelp.com/biz/your-business" required style="width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:8px;font-size:14px;margin-bottom:10px;font-family:inherit;">
+                        <button type="submit" class="btn btn-primary" style="width:100%;background:linear-gradient(135deg,#d32323,#bd1f1f);">Connect Yelp</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Already Connected -->
+            {% if channels %}
+            <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;">Already Connected</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:40px;">
+                {% for channel in channels %}
+                <div style="background:var(--card-bg);border-radius:12px;padding:20px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <span class="platform-badge {{ channel.platform_name }}">{{ channel.platform_name|capitalize }}</span>
+                        <div>
+                            <div style="font-weight:600;font-size:14px;">{{ channel.business_name or 'Connected' }}</div>
+                            <div style="font-size:12px;color:var(--text-secondary);">● Active</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        {% if channel.platform_name == 'Facebook' %}
+                        <button style="color:#667eea;font-size:12px;font-weight:600;background:none;border:1px solid #667eea;border-radius:6px;padding:4px 10px;cursor:pointer;" onclick="testFacebook({{ channel.channel_id }})">Test</button>
+                        {% endif %}
+                        <button style="color:#e53e3e;font-size:13px;font-weight:600;text-decoration:none;background:none;border:none;cursor:pointer;" onclick="disconnectChannel({{ channel.channel_id }})">Remove</button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <script>
+    async function disconnectChannel(channelId) {
+        if (!confirm('Disconnect this platform?')) return;
+        try {
+            const res = await fetch(`/api/disconnect/${channelId}`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                alert('Platform disconnected');
+                location.reload();
+            } else {
+                alert(data.message || 'Failed');
+            }
+        } catch(e) { alert('Network error'); }
+    }
+    async function testFacebook(channelId) {
+        try {
+            const res = await fetch(`/api/debug/facebook/${channelId}`);
+            const data = await res.json();
+            let msg = '=== Facebook Debug ===\n';
+            msg += 'Page: ' + (data.page_info?.name || data.page_info_error || 'unknown') + '\n';
+            msg += 'Page ID: ' + (data.page_id || 'none') + '\n';
+            msg += 'Token valid: ' + data.token_valid + '\n';
+            msg += 'Token expires: ' + (data.token_expires === -1 ? 'Never' : new Date(data.token_expires * 1000).toLocaleDateString()) + '\n';
+            msg += 'Permissions: ' + (data.token_scopes || []).join(', ') + '\n';
+            msg += 'Ratings status: ' + data.ratings_status + '\n';
+            if (data.ratings_response?.data) {
+                msg += 'Reviews found: ' + data.ratings_response.data.length + '\n';
+                data.ratings_response.data.slice(0, 3).forEach((r, i) => {
+                    msg += `  #${i+1}: ${r.reviewer?.name || 'Anon'} - ${r.rating}★ - "${(r.review_text || '').substring(0, 50)}"\n`;
+                });
+            } else if (data.ratings_response?.error) {
+                msg += 'Error: ' + data.ratings_response.error.message + '\n';
+            }
+            alert(msg);
+        } catch(e) { alert('Debug failed: ' + e.message); }
+    }
+    (function(){var key='gab_sale_end';var end=localStorage.getItem(key);if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}function tick(){var diff=new Date(end)-new Date();if(diff<=0)return;var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');if(de)de.textContent=String(d).padStart(2,'0');if(he)he.textContent=String(h).padStart(2,'0');if(me)me.textContent=String(m).padStart(2,'0');if(se)se.textContent=String(s).padStart(2,'0');}tick();setInterval(tick,1000);})();
+    </script>
+    <script>
+    async function connectYelp(e) {
+        e.preventDefault();
+        const url = document.getElementById('yelpUrl').value;
+        try {
+            const res = await fetch('/connect/yelp', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({business_url: url})
+            });
+            const data = await res.json();
+            if (data.success) { window.location.reload(); }
+            else { alert(data.message || 'Failed to connect'); }
+        } catch(err) { alert('Network error'); }
+        return false;
+    }
+    </script>
+</body>
+</html>

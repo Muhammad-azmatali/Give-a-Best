@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="200" height="50">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="8" width="34" height="34" rx="8" fill="url(#grad)"/>
+  <text x="19" y="32" font-family="Arial, sans-serif" font-size="18" font-weight="900" fill="white" text-anchor="middle">G</text>
+  <text x="44" y="34" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#667eea">Give a</text>
+  <text x="128" y="34" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#764ba2">Best</text>
+  <circle cx="185" cy="18" r="3" fill="#f6ad55"/>
+  <circle cx="192" cy="18" r="3" fill="#f6ad55"/>
+  <circle cx="178" cy="18" r="3" fill="#f6ad55"/>
+  <circle cx="185" cy="25" r="3" fill="#f6ad55"/>
+  <circle cx="178" cy="25" r="3" fill="#f6ad55"/>
+  <circle cx="192" cy="25" r="3" fill="#e2e8f0"/>
+  <circle cx="178" cy="32" r="3" fill="#e2e8f0"/>
+  <circle cx="185" cy="32" r="3" fill="#e2e8f0"/>
+  <circle cx="192" cy="32" r="3" fill="#e2e8f0"/>
+</svg>

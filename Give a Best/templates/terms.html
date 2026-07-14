@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Give a Best</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .terms-hero {
+            padding: 160px 40px 100px;
+            text-align: center;
+            background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .terms-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(102,126,234,0.25) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 50%, rgba(118,75,162,0.2) 0%, transparent 60%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(-5%,3%) scale(1.05); }
+        }
+        .terms-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .terms-hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 20px; border-radius: 50px; font-size: 13px; font-weight: 600;
+            color: rgba(255,255,255,0.85); margin-bottom: 32px;
+            backdrop-filter: blur(10px); letter-spacing: 1px; text-transform: uppercase;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .terms-hero h1 {
+            font-size: 60px; font-weight: 900; line-height: 1.1;
+            margin-bottom: 24px; color: #fff;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .terms-hero h1 span {
+            background: linear-gradient(135deg, #667eea 0%, #a78bfa 40%, #f472b6 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .terms-hero p {
+            font-size: 20px; color: rgba(255,255,255,0.7); max-width: 620px;
+            margin: 0 auto; line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        .terms-hero-orbs { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; }
+        .terms-hero-orbs .orb {
+            position: absolute; border-radius: 50%; filter: blur(80px);
+            animation: orbFloat 10s ease-in-out infinite alternate;
+        }
+        .terms-hero-orbs .orb:nth-child(1) { width: 400px; height: 400px; background: rgba(102,126,234,0.3); top: -100px; right: -100px; }
+        .terms-hero-orbs .orb:nth-child(2) { width: 300px; height: 300px; background: rgba(118,75,162,0.25); bottom: -80px; left: -80px; animation-delay: -3s; }
+        .terms-hero-orbs .orb:nth-child(3) { width: 200px; height: 200px; background: rgba(244,114,182,0.2); top: 50%; left: 50%; animation-delay: -6s; }
+        @keyframes orbFloat {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(30px,-30px) scale(1.1); }
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .terms-content {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .terms-content .legal-section {
+            margin-bottom: 48px;
+        }
+        .terms-content .legal-section h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f5;
+        }
+        .terms-content .legal-section h2 span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .terms-content .legal-section p {
+            font-size: 16px;
+            color: #718096;
+            line-height: 1.9;
+            margin-bottom: 14px;
+        }
+
+        .terms-footer {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+        .terms-footer h2 { font-size: 36px; font-weight: 900; color: #fff; margin-bottom: 16px; }
+        .terms-footer p { font-size: 16px; color: rgba(255,255,255,0.85); margin-bottom: 32px; }
+        .terms-footer .btn-cta-white {
+            display: inline-flex; align-items: center; padding: 14px 36px;
+            background: #fff; color: #667eea; font-size: 15px; font-weight: 700;
+            border: none; border-radius: 12px; text-decoration: none; transition: all 0.3s;
+        }
+        .terms-footer .btn-cta-white:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+
+        @media (max-width: 768px) {
+            .terms-hero h1 { font-size: 36px; }
+            .terms-content { padding: 60px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f43f5e 100%);padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:300;">
+<span style="font-size:12px;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:20px;color:white;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Limited Offer</span>
+<span style="color:white;font-size:14px;font-weight:600;">🔥 MEGA SALE: Up to 100% OFF All Plans!</span>
+<div style="display:flex;gap:4px;align-items:center;">
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-d">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Days</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-h">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Hrs</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-m">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Min</div></div><span style="color:white;font-weight:700;">:</span>
+<div style="background:rgba(255,255,255,0.2);border-radius:6px;padding:4px 8px;text-align:center;color:white;"><div style="font-size:14px;font-weight:800;line-height:1;" id="banner-s">00</div><div style="font-size:8px;text-transform:uppercase;opacity:.8;">Sec</div></div>
+</div>
+<a href="/pricing" style="background:white;color:#667eea;padding:6px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">View Plans →</a>
+</div>
+
+    <nav class="landing-nav">
+        <a href="/" class="logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Give a Best"></a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/login" class="btn btn-secondary btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="terms-hero">
+        <div class="terms-hero-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+        <div class="terms-hero-content">
+            <div class="terms-hero-badge">Legal</div>
+            <h1>Terms of <span>Service</span></h1>
+            <p>Please read these terms carefully before using our platform.</p>
+        </div>
+    </section>
+
+    <div class="terms-content">
+        <div class="legal-section">
+            <h2>1. <span>Acceptance</span> of Terms</h2>
+            <p>By accessing or using the Give a Best platform ("Service"), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you must discontinue use of the Service immediately. These terms apply to all users, including visitors, registered users, and premium subscribers.</p>
+            <p>We reserve the right to modify these terms at any time. Continued use of the Service after changes constitutes acceptance of the updated terms. It is your responsibility to review this page periodically for updates.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>2. <span>Use</span> License</h2>
+            <p>Subject to your compliance with these terms, Give a Best grants you a limited, non-exclusive, non-transferable, revocable license to access and use the Service for your personal or internal business purposes. This license does not include the right to resell, redistribute, or create derivative works based on the Service without explicit written permission.</p>
+            <p>This license terminates automatically if you breach any of these terms. Upon termination, you must cease all use of the Service and destroy any downloaded or printed materials obtained from the platform.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>3. <span>User</span> Accounts</h2>
+            <p>To access certain features, you must create an account by providing accurate, current, and complete information. You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You agree to notify us immediately of any unauthorized use.</p>
+            <p>We reserve the right to suspend or terminate accounts that are found to contain inaccurate information, violate these terms, or remain inactive for an extended period. Only one free account per individual is permitted, and accounts are non-transferable between parties.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>4. <span>Acceptable</span> Use</h2>
+            <p>You agree not to use the Service for any unlawful purpose or in any way that could damage, disable, or impair the platform. Prohibited activities include but are not limited to: uploading malicious content, attempting to gain unauthorized access to other accounts or systems, using automated tools to scrape data, and engaging in any form of harassment or abuse toward other users or our staff.</p>
+            <p>We may monitor your use of the Service to ensure compliance with these terms. Violations may result in immediate account suspension or termination, at our sole discretion, without prior notice or liability.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>5. <span>Intellectual</span> Property</h2>
+            <p>All content, features, and functionality of the Service — including but not limited to text, graphics, logos, icons, images, audio clips, data compilations, software, and the design and arrangement thereof — are the exclusive property of Give a Best or its licensors and are protected by copyright, trademark, and other intellectual property laws.</p>
+            <p>You may not copy, modify, distribute, sell, or lease any part of our Service or its content without prior written consent. Any unauthorized use of our intellectual property rights may result in legal action and damages.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>6. <span>Privacy</span> Policy</h2>
+            <p>Your use of the Service is also governed by our Privacy Policy, which describes how we collect, use, store, and disclose your personal information. By using the Service, you consent to the data practices described in the Privacy Policy, which is incorporated herein by reference.</p>
+            <p>We implement industry-standard security measures to protect your data. However, no method of transmission over the Internet or electronic storage is completely secure, and we cannot guarantee absolute security of your information at all times.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>7. <span>Disclaimer</span> of Warranties</h2>
+            <p>The Service is provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied. We do not warrant that the Service will be uninterrupted, timely, secure, or error-free, or that any defects will be corrected. Your use of the Service is at your sole risk.</p>
+            <p>We disclaim all warranties, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not guarantee the accuracy, reliability, or completeness of any content provided through the Service.</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>8. <span>Limitation</span> of Liability</h2>
+            <p>To the maximum extent permitted by applicable law, Give a Best and its officers, directors, employees, and agents shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of the Service, including but not limited to loss of profits, data, business opportunities, or goodwill.</p>
+            <p>Our total aggregate liability to you for all claims arising from or relating to the Service shall not exceed the greater of the amount you paid us in the twelve (12) months preceding the claim or one hundred dollars ($100).</p>
+        </div>
+
+        <div class="legal-section">
+            <h2>9. <span>Contact</span> Us</h2>
+            <p>If you have any questions about these Terms of Service, please contact us at support@giveabest.com or through our contact page. Our support team is available Monday through Friday, 9:00 AM to 6:00 PM EST.</p>
+            <p>For legal inquiries, you may also reach our legal department at legal@giveabest.com. We aim to respond to all legal inquiries within three (3) business days of receipt.</p>
+        </div>
+    </div>
+
+    <section class="terms-footer">
+        <h2>Have Questions?</h2>
+        <p>Our support team is here to help you understand your rights and obligations.</p>
+        <a href="/contact" class="btn-cta-white">Contact Us</a>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Give a Best</h3>
+                <p>AI-powered review management that helps businesses turn customer feedback into growth opportunities.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="/features">Features</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/register">Get Started</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/about">About</a>
+                <a href="/blog">Blog</a>
+                <a href="/help">Help Center</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="/terms">Terms</a>
+                <a href="/privacy">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Give a Best. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+(function(){var key='gab_sale_end';var end=localStorage.getItem(key);if(!end||new Date(end)<new Date()){end=new Date(Date.now()+7*24*60*60*1000).toISOString();localStorage.setItem(key,end);}function tick(){var diff=new Date(end)-new Date();if(diff<=0)return;var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);var de=document.getElementById('banner-d'),he=document.getElementById('banner-h'),me=document.getElementById('banner-m'),se=document.getElementById('banner-s');if(de)de.textContent=String(d).padStart(2,'0');if(he)he.textContent=String(h).padStart(2,'0');if(me)me.textContent=String(m).padStart(2,'0');if(se)se.textContent=String(s).padStart(2,'0');}tick();setInterval(tick,1000);})();
+    </script>
+</body>
+</html>
